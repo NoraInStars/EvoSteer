@@ -8,10 +8,9 @@ version = "0.1.0"
 description = "Evolutionary search over Kiro steering files"
 requires-python = ">=3.11"
 dependencies = [
-    "pytest",
-    "hypothesis",
-    "pyyaml",
-    "matplotlib",
+    "pytest>=8,<10",
+    "pyyaml>=6",
+    "matplotlib>=3.8",
     "mcp>=1.2,<2",
 ]
 
@@ -22,6 +21,7 @@ evosteer = "evosteer.cli:main"
 # The dashboard design adds no third-party dependency (stdlib http.server + inline SVG),
 # so this extras group is intentionally empty.
 dashboard = []
+dev = ["hypothesis>=6"]
 
 [tool.setuptools]
 packages = [
@@ -32,7 +32,6 @@ packages = [
 ]
 
 [tool.setuptools.package-data]
-"evosteer.dashboard" = ["static/*.css", "static/*.js"]
 "evosteer.dashboard.static" = ["*.css", "*.js"]
 
 [tool.pytest.ini_options]
