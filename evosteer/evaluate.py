@@ -16,7 +16,7 @@ from typing import Any, Callable, Iterable, Mapping, Protocol, Sequence
 
 from .config import EvalConfig
 from .genome import Genome, RulePool, render_steering
-from .runner import RunnerConfig, RunResult, Runner, build_command, build_env, classify_run
+from .runner import RunnerConfig, RunResult, Runner, build_command, build_env, call_runner, classify_run
 from .sandbox import Sandbox, copy_auth_data
 from .scorer import ScoreResult, Status, score_workspace
 from .tasks import Task
@@ -27,6 +27,13 @@ logger = logging.getLogger(__name__)
 
 class BudgetExceeded(RuntimeError):
     """The run or credit cap was reached; no further launches are allowed."""
+
+
+class Cancelled(RuntimeError):
+    """Cancellation was requested while a generation was being evaluated; it is not complete."""
+
+    def __init__(self, message: str = "evaluation cancelled"):
+        super().__init__(message)
 
 
 @dataclass(frozen=True)
@@ -298,6 +305,23 @@ class EvalContext:
     environ: Mapping[str, str] | None = None  # parent environment; os.environ when None
     sleep: Callable[[float], None] = time.sleep
     auth_mode: str = "api_key"  # resolved mode: "api_key" | "login"
+    cancel: Callable[[], bool] | None = None  # polled; True means stop as soon as possible
+
+    def cancelled(self) -> bool:
+        return self.cancel is not None and bool(self.cancel())
+
+    def wait(self, seconds: float) -> None:
+        """Backoff wait. With the default sleep and a cancel signal it wakes early on cancel;
+        an injected `sleep` is called as-is so tests can record the waits."""
+        if self.cancel is None or self.sleep is not time.sleep:
+            self.sleep(seconds)
+            return
+        end = time.monotonic() + seconds
+        while not self.cancelled():
+            left = end - time.monotonic()
+            if left <= 0:
+                return
+            time.sleep(min(0.2, left))
 
     def base_env(self) -> dict[str, str]:
         return build_base_env(
@@ -366,6 +390,8 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
     waits = backoff_schedule(key, ctx.backoff_s, ctx.max_retries)
     last: JobResult | None = None
     for attempt in range(ctx.max_retries + 1):
+        if ctx.cancelled():
+            raise Cancelled()
         try:
             ctx.budget.reserve("agent")  # before any workspace or launch
         except BudgetExceeded:
@@ -374,20 +400,21 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
             ctx.logger.warning("budget exhausted; not retrying job %s", key.digest())
             break
         retryable = False
-        retryable = False
         ws = ctx.sandbox.create(task, steering, ctx.evaluated_agent)
         try:
             if ctx.auth_mode == "login" and ws.home is not None:
                 copy_auth_data(ws.home, Path.home())  # removed with the Fake_Home by cleanup
             prefix = list(ctx.sandbox.command_prefix(ws))
             env = ctx.sandbox.env(ws, ctx.base_env())
-            run = ctx.runner.run(
-                ws.root, task.prompt, agent=AGENT_NAME, timeout=task.timeout_s, env=env, prefix=prefix
+            run = call_runner(
+                ctx.runner, ws.root, task.prompt, agent=AGENT_NAME, timeout=task.timeout_s, env=env,
+                prefix=prefix, cancel=ctx.cancel,
             )
+            if run.cancelled:
+                raise Cancelled()  # not saved, cached, scored or retried; the workspace is cleaned up
             ctx.budget.record_credits(run.credits)
             tpath = ctx.save_transcript(key, attempt, run, task, prefix)
             run_status = classify_run(run)
-            retryable = (not run_status.ok) and run_status.reason in RETRYABLE_REASONS
             retryable = (not run_status.ok) and run_status.reason in RETRYABLE_REASONS
             if run_status.ok:
                 ctx.sandbox.install_hidden_tests(ws, task)
@@ -418,7 +445,7 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
             # The backoff sleeps inside the executor thread, so it occupies one of `workers` slots.
             # Concurrency is only the thread count (plus a per-round semaphore of the same size);
             # a retry wait is short next to a run, so the executor is not restructured.
-            ctx.sleep(waits[attempt])
+            ctx.wait(waits[attempt])  # the next loop pass checks cancel before reserving
     assert last is not None
     ctx.log_result(last, cached=False)
     return last
@@ -428,7 +455,6 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
 # Racing and the generation-level evaluator
 # ---------------------------------------------------------------------------
 THROTTLED = "throttled"
-AUTH_FAILED = "auth_failed"
 AUTH_FAILED = "auth_failed"
 
 
@@ -487,6 +513,7 @@ def evaluate(
     budget_error: BudgetExceeded | None = None
     other_error: BaseException | None = None
     abort: GenerationAborted | None = None
+    cancelled = threading.Event()
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
         for r in range(repeats):
@@ -499,11 +526,19 @@ def evaluate(
                 with sem:
                     if stop.is_set():
                         return None
+                    if ctx.cancelled():
+                        cancelled.set()
+                        stop.set()
+                        return None
                     try:
                         res = run_job(genomes[gid], task, rep, ctx)
                         if res.status == Status.HARNESS_ERROR and res.reason == AUTH_FAILED:
                             stop.set()  # no new launches once credentials are known bad
                         return res
+                    except Cancelled:
+                        cancelled.set()
+                        stop.set()
+                        return None
                     except BaseException:
                         stop.set()
                         raise
@@ -522,6 +557,9 @@ def evaluate(
                 if res is not None:
                     collected[gid].append(res)
                     round_results.append(res)
+            if cancelled.is_set() or (r < repeats - 1 and ctx.cancelled()):
+                cancelled.set()
+                break
             if budget_error is not None or other_error is not None:
                 break
 
@@ -545,6 +583,12 @@ def evaluate(
                 eliminated.update(g for g in scheduled if g not in keep)
                 scheduled = [g for g in scheduled if g in keep]
 
+    if cancelled.is_set() and other_error is None:
+        try:
+            ctx.budget.save()  # finished jobs are already in cache.jsonl and results.jsonl
+        except OSError:
+            ctx.logger.warning("could not persist budget")
+        raise Cancelled()
     if budget_error is not None or abort is not None or other_error is not None:
         try:
             ctx.budget.save()  # results.jsonl and cache are appended per job already

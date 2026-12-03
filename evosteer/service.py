@@ -33,6 +33,7 @@ from .config import (
 from .evaluate import (
     RESULTS_FILE,
     BudgetExceeded,
+    Cancelled,
     BudgetGuard,
     EvalContext,
     GenerationAborted,
@@ -645,6 +646,7 @@ def run_generations(
     _COMPLETE for that generation) and ServiceError(exit 1) for other failures.
     """
     on_generation = on_generation or _noop_event
+    cancel_signal = should_cancel  # None when the caller cannot cancel
     should_cancel = should_cancel or _never_cancel
     factories = runner_factory or _DEFAULT_FACTORIES
     exp_dir = Path(exp_dir)
@@ -680,6 +682,7 @@ def run_generations(
         ctx.scorer = dry_run_scorer
     if sleep is not None:
         ctx.sleep = sleep
+    ctx.cancel = cancel_signal
 
     def event(phase: str, gen: int, best: float | None = None) -> GenerationEvent:
         return GenerationEvent(phase, gen, target_gen, best, budget.used, budget.max_runs)
@@ -693,6 +696,11 @@ def run_generations(
         on_generation(event("start", gen))
         try:
             scores = evaluate(pop, tasks, cfg.eval, ctx=ctx)
+        except Cancelled:
+            # Finished jobs stay in cache.jsonl; no generation.json or _COMPLETE, so resume reruns it.
+            budget.save()
+            on_generation(event("abort", gen))
+            return pop
         except BudgetExceeded as e:
             budget.save()
             on_generation(event("abort", gen))
@@ -724,7 +732,8 @@ def run_generations(
             if gen_mutator is None:
                 gen_mutator = LlmMutator(
                     mutator_runner, budget, cfg.limits, cfg.mutator_agent, gdir,
-                    env_passthrough=tuple(cfg.runner.env_passthrough), **auth_kwargs,
+                    env_passthrough=tuple(cfg.runner.env_passthrough), cancel=cancel_signal,
+                    **auth_kwargs,
                 )
         else:
             gen_mutator = None
@@ -732,6 +741,11 @@ def run_generations(
             elites, scores, rng, cfg.population_size - len(elites), pool, cfg.limits,
             gen_mutator, cfg.p_llm, cfg.p_crossover, cfg.tournament_size, failures=failures,
         )
+        if cancel_signal is not None and cancel_signal():
+            # A cancelled mutator run falls back silently; do not complete this generation.
+            budget.save()
+            on_generation(event("abort", gen))
+            return pop
         next_pop = fill_population(elites, children, new_pool, rng, cfg, gen + 1)
 
         ranking = [g.genome_id for g in rank(_distinct(pop), scores, pool)]
@@ -787,7 +801,8 @@ def _run_loop(
             "warnings": warnings}
     if cancelled:
         return ServiceResult(
-            True, EXIT_OK, f"cancelled after generation {done - 1} in {exp_dir}", data
+            True, EXIT_OK, (f"cancelled after generation {done - 1} in {exp_dir}" if done else
+             f"cancelled before any generation completed in {exp_dir}"), data
         )
     if start_gen == 0:
         msg = f"completed {target} generation(s) in {exp_dir}"

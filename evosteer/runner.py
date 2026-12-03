@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Mapping, Protocol, Sequence
+from typing import Callable, Mapping, Protocol, Sequence
 
 THROTTLE_MARKERS = ("ThrottlingException", "THROTTLING", "rate limit", "429")
 AUTH_FAILURE_MARKERS = ("AuthenticationException", "not logged in", "kiro-cli login")
@@ -32,6 +32,7 @@ class RunResult:
     timed_out: bool
     credits: float | None = None
     error_type: str | None = None
+    cancelled: bool = False  # stopped on request; never retried, cached or scored
 
 
 @dataclass(frozen=True)
@@ -74,6 +75,7 @@ class Runner(Protocol):
         timeout: int,
         env: Mapping[str, str],
         prefix: Sequence[str] = (),
+        cancel: "Callable[[], bool] | None" = None,
     ) -> RunResult: ...
 
 
@@ -178,6 +180,7 @@ def classify_run(r: RunResult) -> RunStatus:
 # KiroRunner
 # ---------------------------------------------------------------------------
 import hashlib  # noqa: E402
+import inspect  # noqa: E402
 import os  # noqa: E402
 import signal  # noqa: E402
 import subprocess  # noqa: E402
@@ -203,6 +206,52 @@ def _kill_tree(proc: "subprocess.Popen") -> None:
         proc.kill()
     except OSError:
         pass
+
+
+CANCEL_POLL_S = 0.2
+
+
+def _wait_process(
+    proc: "subprocess.Popen", timeout: float, cancel: Callable[[], bool] | None
+) -> tuple["bytes | str | None", "bytes | str | None", bool, bool]:
+    """Wait for proc; kill its tree on timeout or when cancel() turns True.
+
+    Returns (stdout, stderr, timed_out, cancelled). Polls cancel every CANCEL_POLL_S seconds.
+    """
+    deadline = time.monotonic() + timeout
+    out = err = None
+    while True:
+        if cancel is not None and cancel():
+            _kill_tree(proc)
+            cancelled, timed_out = True, False
+            break
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            _kill_tree(proc)
+            cancelled, timed_out = False, True
+            break
+        try:
+            out, err = proc.communicate(timeout=min(CANCEL_POLL_S, remaining) if cancel else remaining)
+            return out, err, False, False
+        except subprocess.TimeoutExpired as e:
+            out, err = e.stdout, e.stderr
+    try:
+        out, err = proc.communicate(timeout=10)
+    except subprocess.TimeoutExpired:
+        pass
+    return out, err, timed_out, cancelled
+
+
+def call_runner(runner: object, *args, cancel: Callable[[], bool] | None = None, **kwargs) -> RunResult:
+    """runner.run(...), passing `cancel` only when set and the runner's run() accepts it."""
+    if cancel is not None:
+        try:
+            params = inspect.signature(runner.run).parameters  # type: ignore[attr-defined]
+        except (TypeError, ValueError):
+            params = {}
+        if "cancel" in params or any(p.kind is p.VAR_KEYWORD for p in params.values()):
+            kwargs["cancel"] = cancel
+    return runner.run(*args, **kwargs)  # type: ignore[attr-defined]
 
 
 def _text(data: "bytes | str | None") -> str:
@@ -310,6 +359,7 @@ class KiroRunner:
         timeout: int,
         env: Mapping[str, str],
         prefix: Sequence[str] = (),
+        cancel: Callable[[], bool] | None = None,
     ) -> RunResult:
         cmd = [*prefix, *build_command(self.cfg, agent, prompt)]
         kwargs: dict = {}
@@ -329,16 +379,7 @@ class KiroRunner:
             )
         except OSError as e:
             return RunResult("", strip_ansi(f"failed to launch: {e}"), 127, time.monotonic() - start, False)
-        timed_out = False
-        try:
-            out, err = proc.communicate(timeout=timeout)
-        except subprocess.TimeoutExpired as e:
-            timed_out = True
-            _kill_tree(proc)
-            try:
-                out, err = proc.communicate(timeout=10)
-            except subprocess.TimeoutExpired:
-                out, err = e.stdout, e.stderr
+        out, err, timed_out, cancelled = _wait_process(proc, timeout, cancel)
         seconds = time.monotonic() - start
         stdout, stderr = _text(out), _text(err)
         credits = parse_credits(stdout + "\n" + stderr, self.cfg.credit_regex) if self.cfg.credit_regex else None
@@ -346,17 +387,19 @@ class KiroRunner:
         return RunResult(
             stdout=stdout,
             stderr=stderr,
-            code=None if timed_out else proc.returncode,
+            code=None if (timed_out or cancelled) else proc.returncode,
             seconds=seconds,
             timed_out=timed_out,
             credits=credits,
             error_type=error_type,
+            cancelled=cancelled,
         )
 
 
 # ---------------------------------------------------------------------------
 # FakeRunner
 # ---------------------------------------------------------------------------
+import threading  # noqa: E402
 from dataclasses import field  # noqa: E402
 from typing import Callable  # noqa: E402
 
@@ -405,9 +448,12 @@ class FakeRunner:
 
     fingerprint = "fake-v1"
 
-    def __init__(self, script: Callable[[Path, str, str], FakeOutcome]):
+    def __init__(self, script: Callable[[Path, str, str], FakeOutcome], delay_s: float = 0.0):
         self.script = script
+        self.delay_s = delay_s  # simulated run time; interruptible through `cancel`
         self.calls: list[FakeCall] = []
+        self.kills = 0  # runs stopped because cancel() turned True
+        self._lock = threading.Lock()
 
     def run(
         self,
@@ -418,8 +464,19 @@ class FakeRunner:
         timeout: int,
         env: Mapping[str, str],
         prefix: Sequence[str] = (),
+        cancel: Callable[[], bool] | None = None,
     ) -> RunResult:
         start = time.monotonic()
+        end = start + self.delay_s
+        while True:
+            if cancel is not None and cancel():
+                with self._lock:
+                    self.kills += 1
+                return RunResult("", "", None, time.monotonic() - start, False, cancelled=True)
+            left = end - time.monotonic()
+            if left <= 0:
+                break
+            time.sleep(min(CANCEL_POLL_S / 4, left))
         root = Path(workdir).resolve()
         listing = tuple(
             sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())

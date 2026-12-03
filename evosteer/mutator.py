@@ -256,7 +256,7 @@ import threading  # noqa: E402
 
 from .evaluate import BudgetGuard, build_base_env  # noqa: E402  (evaluate does not import mutator)
 from .genome import validate_genome  # noqa: E402
-from .runner import Runner, RunnerConfig, build_env, classify_run  # noqa: E402
+from .runner import Runner, RunnerConfig, build_env, call_runner, classify_run  # noqa: E402
 from .util import atomic_write, mask_secret  # noqa: E402
 
 logger = logging.getLogger(__name__)
@@ -285,7 +285,9 @@ class LlmMutator:
         timeout: int = 300,
         tmp_root: Path | str | None = None,
         auth_mode: str = "api_key",
+        cancel: "Callable[[], bool] | None" = None,
     ):
+        self.cancel = cancel
         self.auth_mode = auth_mode
         self.runner = runner
         self.budget = budget
@@ -351,8 +353,9 @@ class LlmMutator:
                 self.env_passthrough,
                 os.environ if self.environ is None else self.environ,
             )
-            run = self.runner.run(
-                workdir, prompt, agent=MUTATOR_AGENT_NAME, timeout=self.timeout, env=env, prefix=()
+            run = call_runner(
+                self.runner, workdir, prompt, agent=MUTATOR_AGENT_NAME, timeout=self.timeout,
+                env=env, prefix=(), cancel=self.cancel,
             )
             self.budget.record_credits(run.credits)
             text = (
