@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+!dashboard/dist/
+
+# Test caches
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Experiment data (copy evidence you want to keep into docs/evidence/)
+runs/
+
+# Dashboard build tooling
+dashboard/node_modules/
+
+# Scratch files
+.tmp_*

@@ -1,0 +1,35 @@
+{
+  "generation": 0,
+  "genomes": [
+    {
+      "genome_id": "d9408c6ffee0f8b8db066bfacb73a65878d2300e89c756244f5150784c9c1ff6",
+      "origin": "init",
+      "parents": [],
+      "rule_ids": [
+        "test-first",
+        "run-after-edit",
+        "read-before-edit",
+        "small-diffs",
+        "preserve-behavior",
+        "follow-conventions",
+        "no-new-deps",
+        "check-cli-usage"
+      ]
+    },
+    {
+      "genome_id": "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8",
+      "origin": "init",
+      "parents": [],
+      "rule_ids": [
+        "run-full-suite",
+        "use-pytest",
+        "type-hints",
+        "verify-requirements",
+        "check-cli-usage",
+        "use-search",
+        "clear-names"
+      ]
+    }
+  ],
+  "pool_additions": []
+}

@@ -1,0 +1,29 @@
+{
+  "best_genome_id": "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8",
+  "budget_used": 2,
+  "elite_ids": [
+    "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8"
+  ],
+  "fitness": {
+    "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8": {
+      "eliminated": false,
+      "harness_errors": 0,
+      "mean": 1.0,
+      "n": 1,
+      "std": 0.0
+    },
+    "d9408c6ffee0f8b8db066bfacb73a65878d2300e89c756244f5150784c9c1ff6": {
+      "eliminated": false,
+      "harness_errors": 0,
+      "mean": 1.0,
+      "n": 1,
+      "std": 0.0
+    }
+  },
+  "generation": 0,
+  "mutator_outcomes": [],
+  "ranking": [
+    "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8",
+    "d9408c6ffee0f8b8db066bfacb73a65878d2300e89c756244f5150784c9c1ff6"
+  ]
+}

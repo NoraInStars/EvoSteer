@@ -1,0 +1,10 @@
+{
+  "_note": "Blocks removed from app.json for the first install. Merge back once the dashboard UI is rebuilt as a React/Vite bundle and the route contract is verified.",
+  "ui": {
+    "entry": "dashboard/dist/index.mjs",
+    "pages": [{ "route": "/apps/evosteer", "label": "EvoSteer", "icon": "Dna" }]
+  },
+  "backend": {
+    "hooks": { "routes": "evosteer.dashboard_routes:register_routes" }
+  }
+}

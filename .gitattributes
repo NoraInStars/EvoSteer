@@ -1,0 +1,5 @@
+# Keep LF everywhere. Task content hashes (cache keys) are computed from raw bytes,
+# so a CRLF checkout would change every hash and invalidate caches across machines.
+* text=auto eol=lf
+*.png binary
+*.sqlite3 binary

@@ -1,0 +1,940 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for JSONL parsing totality": {
+      "status": "passed",
+      "lastRunTimestamp": 1795561922877
+    },
+    "6.2 Write property test for render/parse round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562059384
+    },
+    "10.2 Write property test for transcript windowing": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562059679
+    },
+    "2.4 Write property test for results.jsonl serialization round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562476094
+    },
+    "20.5 Write property test for token checking": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562525170
+    },
+    "20.3 Write property test for experiment-name validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562529242
+    },
+    "20.4 Write property test for Origin/Host checking": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562535579
+    },
+    "20.2 Write property test for argv construction": {
+      "status": "passed",
+      "lastRunTimestamp": 1795562550411
+    }
+  },
+  "executionHistory": {
+    "1.1 Create package skeleton, extras group and shared test strategies": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561580284
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561591276
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561720616
+      }
+    ],
+    "2.1 Implement `reader/parsing.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581009
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561724932
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561843511
+      }
+    ],
+    "2.2 Write property test for JSONL parsing totality": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581061
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561886720
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562015445
+      }
+    ],
+    "2.3 Write unit tests for parsing": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581143
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561887293
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562015914
+      }
+    ],
+    "2.4 Write property test for results.jsonl serialization round trip": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581239
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562020323
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562483486
+      }
+    ],
+    "3.1 Implement `reader/cache.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581285
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561885827
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562013391
+      }
+    ],
+    "3.2 Implement `reader/snapshot.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581337
+      }
+    ],
+    "3.3 Write property test for load idempotence": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581391
+      }
+    ],
+    "3.4 Write unit tests for cache and snapshot": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581439
+      }
+    ],
+    "4.1 Implement `reader/status.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581486
+      }
+    ],
+    "4.2 Write unit tests for status derivation": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581537
+      }
+    ],
+    "5.1 Implement fitness series and `best_genome` in `reader/aggregate.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581598
+      }
+    ],
+    "5.2 Add heatmap to `reader/aggregate.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581656
+      }
+    ],
+    "5.3 Add lineage to `reader/aggregate.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581723
+      }
+    ],
+    "5.4 Add rule statistics and mutator/harness aggregates to `reader/aggregate.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581772
+      }
+    ],
+    "5.5 Write property test for best-genome selection": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581820
+      }
+    ],
+    "5.6 Write property test for heatmap bounds and harness-error invariance": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581881
+      }
+    ],
+    "5.7 Write property test for lineage acyclicity": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561581961
+      }
+    ],
+    "5.8 Write property test for rule statistics": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582005
+      }
+    ],
+    "5.9 Write unit tests for aggregates": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582057
+      }
+    ],
+    "6.1 Implement `reader/diff.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582105
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561725019
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561843630
+      }
+    ],
+    "6.2 Write property test for render/parse round trip": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582152
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562020414
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562483876
+      }
+    ],
+    "6.3 Write property test for structural-mutation fixtures": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582206
+      }
+    ],
+    "6.4 Write property test for crossover fixtures": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582265
+      }
+    ],
+    "6.5 Write unit tests for diff": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582312
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562020921
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562484664
+      }
+    ],
+    "6.6 Write property test for seeded fixture determinism": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582360
+      }
+    ],
+    "7.1 Implement `reader/heldout.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582415
+      }
+    ],
+    "7.2 Implement `reader/warnings.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582466
+      }
+    ],
+    "7.3 Write unit tests for held-out and warnings": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582523
+      }
+    ],
+    "8. Checkpoint - Reader layer": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582584
+      }
+    ],
+    "9.1 Implement fitness line/band SVG in `charts.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582653
+      }
+    ],
+    "9.2 Add heatmap, lineage and bar/interval SVG to `charts.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582710
+      }
+    ],
+    "9.3 Write unit tests for charts": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582758
+      }
+    ],
+    "10.1 Implement `reader/transcript.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582807
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561725458
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561844050
+      }
+    ],
+    "10.2 Write property test for transcript windowing": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582858
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562021726
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562485467
+      }
+    ],
+    "11.1 Implement overview, population and genome-detail views in `views.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582913
+      }
+    ],
+    "11.2 Add heatmap, lineage, mutator and harness views to `views.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561582962
+      }
+    ],
+    "11.3 Add rule-insight, held-out and transcript views to `views.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583012
+      }
+    ],
+    "11.4 Write property test for elites in the next generation": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583062
+      }
+    ],
+    "11.5 Write unit tests for views": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583111
+      }
+    ],
+    "12.1 Implement `server.py` core": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583157
+      }
+    ],
+    "12.2 Implement `pages.py`, `api.py` and the route table": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583213
+      }
+    ],
+    "12.3 Write required safety tests for confinement and read-only handling": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583260
+      }
+    ],
+    "13.1 Write `static/dashboard.css`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583324
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561725987
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561844848
+      }
+    ],
+    "13.2 Write `static/dashboard.js`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583423
+      }
+    ],
+    "14.1 Implement `evosteer/dashboard/cli.py` and `__main__.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583474
+      }
+    ],
+    "14.2 Add the `evosteer dashboard` subcommand": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583526
+      }
+    ],
+    "14.3 Write unit tests for the CLI": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583583
+      }
+    ],
+    "15. Checkpoint - Server and CLI": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583637
+      }
+    ],
+    "16.1 Write hand-built experiment directory fixture builders": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583687
+      }
+    ],
+    "16.2 Add the dry-run fixture": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583741
+      }
+    ],
+    "17.1 Write a live-server integration test over `http.client`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583786
+      }
+    ],
+    "17.2 Write required read-only integration test": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583832
+      }
+    ],
+    "17.3 Write performance test": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583881
+      }
+    ],
+    "17.4 Write portability test": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583931
+      }
+    ],
+    "18.1 Add a Dashboard section to `README.md`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561583980
+      }
+    ],
+    "19. Checkpoint - Read-only dashboard complete": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584026
+      }
+    ],
+    "20.1 Implement `evosteer/dashboard/control.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584085
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561726596
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561845643
+      }
+    ],
+    "20.2 Write property test for argv construction": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584131
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562491116
+      }
+    ],
+    "20.3 Write property test for experiment-name validation": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584178
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562491234
+      }
+    ],
+    "20.4 Write property test for Origin/Host checking": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584224
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562492046
+      }
+    ],
+    "20.5 Write property test for token checking": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584276
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562492826
+      }
+    ],
+    "20.6 Write property test for remaining-run confirmation": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584332
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562493581
+      }
+    ],
+    "20.7 Write property test for field validation": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584383
+      }
+    ],
+    "20.8 Write property test for Run_Lock parsing": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584433
+      }
+    ],
+    "20.9 Write property test for lock liveness": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584481
+      }
+    ],
+    "20.10 Write property test for preconditions": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584534
+      }
+    ],
+    "20.11 Write property test for control-log masking": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584589
+      }
+    ],
+    "20.12 Write unit tests for `control.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584644
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562025838
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562486272
+      }
+    ],
+    "21.1 Define the `ProcessLauncher` Protocol and `FakeProcessLauncher`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584695
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561849414
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561881054
+      }
+    ],
+    "21.2 Implement `OsProcessLauncher`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584746
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561885917
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562013678
+      }
+    ],
+    "21.3 Write unit tests for the launcher": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584857
+      }
+    ],
+    "22.1 Implement `RunController` core": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584908
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561886199
+      },
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562014364
+      }
+    ],
+    "22.2 Add stop, force-stop, stale-lock removal and exit-code handling to `run_controller.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561584959
+      }
+    ],
+    "22.3 Write property test for concurrent identical starts": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585007
+      }
+    ],
+    "22.4 Write property test for the Audit_Log": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585062
+      }
+    ],
+    "22.5 Write property test for shutdown": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585114
+      }
+    ],
+    "22.6 Write unit tests for `RunController`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585163
+      }
+    ],
+    "23.1 Add `stop_request` to the Snapshot": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585210
+      }
+    ],
+    "23.2 Add `lock_state` and the Stopped_Outcome to `derive_run_status`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585255
+      }
+    ],
+    "23.3 Add `compute_lock_state` and the stale-lock note": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585302
+      }
+    ],
+    "23.4 Add control-related warnings to `reader/warnings.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585358
+      }
+    ],
+    "23.5 Write unit tests for control-aware status": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585415
+      }
+    ],
+    "24.1 Add `do_POST` on Control_Routes to `server.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585466
+      }
+    ],
+    "24.2 Add the Control_Token meta tag, banner and headers": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585516
+      }
+    ],
+    "24.3 Add control CLI flags on both entry points": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585571
+      }
+    ],
+    "24.4 Implement shutdown behaviour": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585628
+      }
+    ],
+    "25.1 Add `ControlPanelView` and `build_control_panel_view` to `views.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585677
+      }
+    ],
+    "25.2 Render the control panel in `pages.py` and `api.py`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585732
+      }
+    ],
+    "25.3 Extend `static/dashboard.js` and `static/dashboard.css`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585782
+      }
+    ],
+    "26.1 Write required test: default mode answers every POST with 405 and writes nothing": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585836
+      }
+    ],
+    "26.2 Write required test: Control_Mode rejections have the right status and zero launches": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585890
+      }
+    ],
+    "26.3 Write required test: double submit launches once and shutdown never kills": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585939
+      }
+    ],
+    "26.4 Write required test: no test starts a real Orchestrator, and the source guard allows only the launcher to import `subprocess`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561585992
+      }
+    ],
+    "27.1 Write live-server Control_Mode integration test with the fake launcher": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561586045
+      }
+    ],
+    "27.2 Write optional end-to-end smoke test with a real Orchestrator": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561586098
+      }
+    ],
+    "28.1 Extend the Dashboard section of `README.md`": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561586147
+      }
+    ],
+    "29. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561586200
+      }
+    ],
+    "1. Package skeleton and project configuration": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795561720667
+      }
+    ],
+    "2. Reader: tolerant parsing": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562483538
+      }
+    ],
+    "10. Transcript reader": [
+      {
+        "executionId": "f3fa9225-5978-4808-a505-1bd550359cf3",
+        "chatSessionId": "sess_3627944e-9e6a-4faf-bc9b-49f9da1d38c6",
+        "timestamp": 1795562485514
+      }
+    ]
+  }
+}

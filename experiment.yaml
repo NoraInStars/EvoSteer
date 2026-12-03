@@ -1,0 +1,68 @@
+# EvoSteer experiment configuration.
+#
+# DAY-ONE FINDINGS (Q1-Q4): UNVERIFIED.
+# The day-one checks need a real KIRO_API_KEY, which was not available when this file
+# was written. Every value marked "UNVERIFIED DEFAULT" below is the design default,
+# not a confirmed finding. Run `pytest -m kiro` with KIRO_API_KEY set, then update
+# these values (and RunnerConfig defaults in evosteer/runner.py if they differ).
+
+name: exp1
+seed: 42
+tasks_dir: tasks
+pool_path: rules.yaml
+
+population_size: 8
+elite_k: 3
+generations: 6
+repeats: 1
+heldout_repeats: 3
+p_crossover: 0.7
+p_llm: 0.3
+tournament_size: 2
+
+# Control genome for the baseline-vs-hand-written feasibility test (pool ids, in order).
+hand_written:
+  - test-first
+  - run-after-edit
+  - read-before-edit
+  - small-diffs
+  - preserve-behavior
+  - follow-conventions
+  - no-new-deps
+  - check-cli-usage
+
+eval:
+  workers: 2
+  max_retries: 2
+  backoff_s: 30.0
+  racing: true
+  # repeats and elite_k default to the top-level values above when omitted.
+
+budget_max_runs: 300
+budget_max_credits: null   # only meaningful once credit_regex parsing works (Q2)
+
+runner:
+  binary: kiro-cli
+  # Q1 - UNVERIFIED DEFAULT: flag names taken from the Kiro headless docs, not confirmed.
+  engine_flag: "--v3"
+  agent_flag: "--agent"
+  model_flag: "--model"
+  model: null
+  output_format: text
+  # Q2 - UNVERIFIED DEFAULT: unknown whether kiro-cli prints per-run credits.
+  # null disables credit parsing; the run-count budget is the hard guard.
+  credit_regex: null
+
+isolation:
+  # Q3 - UNVERIFIED DEFAULT: unknown whether kiro-cli authenticates with only
+  # KIRO_API_KEY under a fake HOME/USERPROFILE. If it does not, set isolate_home: false
+  # and use Docker (docker: true, docker_image: <image>) or move ~/.kiro/steering aside.
+  isolate_home: true
+  allow_global_steering: false
+  guard_hook: false
+  docker: false
+  docker_image: ""
+  docker_network: bridge
+
+# Q4 - UNVERIFIED DEFAULT: the evaluated agent lists the steering glob in `resources`
+# explicitly instead of relying on auto-load. Confirm with a CANARY rule on day one.

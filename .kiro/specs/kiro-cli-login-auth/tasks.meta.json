@@ -1,0 +1,574 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for auto-resolution": {
+      "status": "passed",
+      "lastRunTimestamp": 1795827481300
+    },
+    "1.4 Write property test for Login_Probe classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1795827501314
+    },
+    "1.5 Write property test that the email never appears in probe output": {
+      "status": "passed",
+      "lastRunTimestamp": 1795827502905
+    },
+    "3.3 Write property test for cleanup after copy": {
+      "status": "passed",
+      "lastRunTimestamp": 1795827549586
+    },
+    "2.2 Write property test for invalid auth values": {
+      "status": "passed",
+      "lastRunTimestamp": 1795827554551
+    },
+    "3.2 Write property test for the copy footprint": {
+      "status": "passed",
+      "lastRunTimestamp": 1795827582576
+    },
+    "5.5 Write property test for unchanged `api_key` preflight": {
+      "status": "passed",
+      "lastRunTimestamp": 1795828661483
+    },
+    "5.3 Write property test for the Docker and login rejection": {
+      "status": "passed",
+      "lastRunTimestamp": 1795828679694
+    },
+    "5.4 Write property test for login-mode preflight": {
+      "status": "passed",
+      "lastRunTimestamp": 1795828691621
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `AUTH_MODES`, `RunnerConfig.auth` and `resolve_auth_mode`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826780664
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826786004
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827163827
+      }
+    ],
+    "1.2 Add the Login_Probe, `AUTH_ENV_VARS` and `AUTH_DATA_RELATIVE_PATH`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826780761
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827166270
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827454577
+      }
+    ],
+    "1.3 Write property test for auto-resolution": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826780842
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827457072
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827514329
+      }
+    ],
+    "1.4 Write property test for Login_Probe classification": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826780883
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827457775
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827514411
+      }
+    ],
+    "1.5 Write property test that the email never appears in probe output": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826780926
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827458569
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827514516
+      }
+    ],
+    "2.1 Add the `runner.auth` check to `parse_config` in `evosteer/config.py`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826780987
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827459123
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827514634
+      }
+    ],
+    "2.2 Write property test for invalid auth values": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781077
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827516789
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827589455
+      }
+    ],
+    "3.1 Add `copy_auth_data(fake_home, real_home)` to `evosteer/sandbox.py`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781131
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827459889
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827514704
+      }
+    ],
+    "3.2 Write property test for the copy footprint": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781187
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827517593
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827590264
+      }
+    ],
+    "3.3 Write property test for cleanup after copy": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781246
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827518247
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827590928
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781307
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827592876
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828038053
+      }
+    ],
+    "5.1 Branch `run_preflight_checks` in `evosteer/service.py` on the Resolved_Auth_Mode": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781364
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828044347
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828124654
+      }
+    ],
+    "5.2 Make `classify_run` in `evosteer/runner.py` recognize authentication failures": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781420
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828129772
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828599769
+      }
+    ],
+    "5.3 Write property test for the Docker and login rejection": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781476
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828602885
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828737077
+      }
+    ],
+    "5.4 Write property test for login-mode preflight": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781530
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828603658
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828740174
+      }
+    ],
+    "5.5 Write property test for unchanged `api_key` preflight": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781585
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828604464
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828740238
+      }
+    ],
+    "6.1 Add `auth_mode` to `EvalContext` and `LlmMutator`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781637
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828130464
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828600398
+      }
+    ],
+    "6.2 Set `auth_mode` from `service.py` for `run`, `resume` and `eval_heldout`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781746
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828605048
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828740349
+      }
+    ],
+    "6.3 Write property test that `KIRO_API_KEY` is absent in login mode": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781833
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828742758
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828818632
+      }
+    ],
+    "7.1 Surface `auth_failed` in `run_generations` in `evosteer/service.py`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781878
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828745484
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828818754
+      }
+    ],
+    "7.2 Write unit tests for auth failure, resume and budget in login mode": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781922
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828820832
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828941971
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826781969
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828948515
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829268201
+      }
+    ],
+    "9.1 Confirm and complete the `evosteer/mcp_server.py` path for `run`, `resume` and `eval_heldout`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826782018
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829270855
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829441282
+      }
+    ],
+    "9.2 Write unit tests for the Tool_Server login path": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826782071
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829443433
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829627940
+      }
+    ],
+    "10.1 Add the manual verification procedure and a smoke test": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826782119
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829444236
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829625763
+      }
+    ],
+    "10.2 Update `README.md`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826782172
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829445028
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829626467
+      }
+    ],
+    "10.3 Update `GETTING_STARTED_CREW.md`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826782223
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829445554
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829627326
+      }
+    ],
+    "11. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795826782280
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829630009
+      },
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829873338
+      }
+    ],
+    "1. Add authentication primitives to `evosteer/runner.py`": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827514565
+      }
+    ],
+    "2. Validate `runner.auth` in the config": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827589535
+      }
+    ],
+    "3. Copy authentication data into the Fake_Home": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795827590973
+      }
+    ],
+    "5. Extend preflight and classify authentication failures": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828740289
+      }
+    ],
+    "6. Thread the Resolved_Auth_Mode into run environments": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828818682
+      }
+    ],
+    "7. Handle mid-run authentication failure": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795828946132
+      }
+    ],
+    "10. Verification procedure and documentation": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829627401
+      }
+    ],
+    "9. Tool_Server wiring": [
+      {
+        "executionId": "ffe4bf1e-a8b4-47c6-9f8a-7312e35e4671",
+        "chatSessionId": "sess_d4d3be06-18ae-48fe-bd47-c81339b0fab3",
+        "timestamp": 1795829627979
+      }
+    ]
+  }
+}

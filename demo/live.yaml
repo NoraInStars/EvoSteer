@@ -1,0 +1,50 @@
+# EvoSteer demo: smallest live run. Real kiro-cli calls, spends credits.
+# Used by the `demo` tool (mode "live").
+#
+# One generation of 2 genomes (the hand-written control plus one random genome) on one
+# task = 2 kiro-cli runs. p_llm is 0, so the mutator makes no model calls. The run budget
+# is capped at 4. Auth is "auto": KIRO_API_KEY when set, otherwise the kiro-cli login
+# session (run `kiro-cli login` as the Gateway's OS user first).
+# Paths resolve against this file's folder.
+name: demo-live
+seed: 42
+tasks_dir: live-tasks
+pool_path: ../rules.yaml
+population_size: 2
+elite_k: 1
+generations: 1
+repeats: 1
+heldout_repeats: 1
+p_crossover: 0.7
+p_llm: 0.0
+tournament_size: 2
+hand_written:
+  - test-first
+  - run-after-edit
+  - read-before-edit
+  - small-diffs
+  - preserve-behavior
+  - follow-conventions
+  - no-new-deps
+  - check-cli-usage
+eval:
+  workers: 2
+  max_retries: 1
+  backoff_s: 30.0
+  racing: false
+budget_max_runs: 4
+budget_max_credits: null
+runner:
+  binary: kiro-cli
+  auth: auto
+  engine_flag: "--v3"
+  agent_flag: "--agent"
+  model_flag: "--model"
+  model: null
+  output_format: text
+  credit_regex: null
+isolation:
+  isolate_home: true
+  allow_global_steering: false
+  guard_hook: false
+  docker: false

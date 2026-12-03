@@ -1,0 +1,36 @@
+{
+  "generation": 1,
+  "genomes": [
+    {
+      "genome_id": "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8",
+      "origin": "init",
+      "parents": [],
+      "rule_ids": [
+        "run-full-suite",
+        "use-pytest",
+        "type-hints",
+        "verify-requirements",
+        "check-cli-usage",
+        "use-search",
+        "clear-names"
+      ]
+    },
+    {
+      "genome_id": "905775291bb899380cb184031055c517861a8c95b4ae66be583801bf54eb415d",
+      "origin": "mutation",
+      "parents": [
+        "3d9525418a4bf7b89b5ad31ee6a6d6a4083d432b5458cf1d12037c50e68bb5a8"
+      ],
+      "rule_ids": [
+        "run-full-suite",
+        "use-pytest",
+        "docstrings",
+        "verify-requirements",
+        "check-cli-usage",
+        "use-search",
+        "clear-names"
+      ]
+    }
+  ],
+  "pool_additions": []
+}

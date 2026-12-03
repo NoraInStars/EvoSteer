@@ -1,0 +1,27 @@
+{
+  "name": "evosteer",
+  "version": "0.1.0",
+  "displayName": "EvoSteer",
+  "description": "Evolutionary search over Kiro steering documents",
+  "agents": ["agents/evosteer-agent.json"],
+  "mcpServers": {
+    "evosteer-tools": {
+      "command": "D:/coding-and-modeling-stuff/python/hackathons/selfTraining/.venv/Scripts/python.exe",
+      "args": ["-m", "evosteer.mcp_server"],
+      "env": {
+        "EVOSTEER_RUNS_DIR": "D:/coding-and-modeling-stuff/python/hackathons/selfTraining/runs"
+      }
+    }
+  },
+  "crons": [
+    {
+      "name": "evosteer-nightly-resume",
+      "cron_expr": "0 2 * * *",
+      "message": "Resume experiment nightly-demo if it has remaining generations; otherwise report status.",
+      "agent": "evosteer-agent",
+      "enabled": false
+    }
+  ],
+  "permissions": { "storage": false, "cron": true, "memory": "app-scoped", "network": false },
+  "platform": { "os": ["windows"] }
+}

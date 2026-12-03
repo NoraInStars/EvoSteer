@@ -1,0 +1,95 @@
+{
+  "name": "demo-live",
+  "seed": 42,
+  "tasks_dir": "D:\\coding-and-modeling-stuff\\python\\hackathons\\selfTraining\\demo\\live-tasks",
+  "pool_path": "D:\\coding-and-modeling-stuff\\python\\hackathons\\selfTraining\\demo\\..\\rules.yaml",
+  "population_size": 2,
+  "elite_k": 1,
+  "generations": 1,
+  "repeats": 1,
+  "heldout_repeats": 1,
+  "p_crossover": 0.7,
+  "p_llm": 0.0,
+  "tournament_size": 2,
+  "limits": {
+    "min_rules": 1,
+    "max_rules": 12,
+    "max_rule_chars": 600,
+    "max_total_chars": 4000
+  },
+  "runner": {
+    "binary": "kiro-cli",
+    "engine_flag": "--v3",
+    "agent_flag": "--agent",
+    "model_flag": "--model",
+    "model": null,
+    "trust_flags": [
+      "--trust-all-tools"
+    ],
+    "output_format": "text",
+    "extra_args": [],
+    "credit_regex": null,
+    "env_passthrough": [
+      "KIRO_API_KEY",
+      "PATH",
+      "SYSTEMROOT",
+      "TEMP",
+      "TMP"
+    ],
+    "auth": "auto"
+  },
+  "evaluated_agent": {
+    "name": "evaluated",
+    "description": "Solves a benchmark coding task. Prompt is fixed; only steering varies.",
+    "prompt": "You are working in a small Python repository. Complete the task. Run the code you write. Do not ask questions; there is no user.",
+    "tools": [
+      "*"
+    ],
+    "allowedTools": [
+      "*"
+    ],
+    "resources": [
+      "file://.kiro/steering/**/*.md"
+    ]
+  },
+  "mutator_agent": {
+    "name": "mutator",
+    "description": "Rewrites steering rules from failure evidence. Outputs JSON only.",
+    "prompt": "You improve steering rules for a coding agent. Reply with a single JSON object matching the schema in the user message and nothing else.",
+    "tools": [
+      "read"
+    ],
+    "allowedTools": [
+      "read"
+    ],
+    "resources": []
+  },
+  "eval": {
+    "workers": 2,
+    "repeats": 1,
+    "max_retries": 1,
+    "backoff_s": 30.0,
+    "racing": false,
+    "elite_k": 1
+  },
+  "isolation": {
+    "isolate_home": true,
+    "allow_global_steering": false,
+    "guard_hook": false,
+    "docker": false,
+    "docker_image": "",
+    "docker_network": "bridge"
+  },
+  "budget_max_runs": 4,
+  "budget_max_credits": null,
+  "hand_written": [
+    "test-first",
+    "run-after-edit",
+    "read-before-edit",
+    "small-diffs",
+    "preserve-behavior",
+    "follow-conventions",
+    "no-new-deps",
+    "check-cli-usage"
+  ]
+}

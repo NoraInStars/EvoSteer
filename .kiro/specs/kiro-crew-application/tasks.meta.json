@@ -1,0 +1,704 @@
+{
+  "pbtResults": {
+    "1.5 Write property test for preflight failure enumeration": {
+      "status": "passed",
+      "lastRunTimestamp": 1795800780912
+    },
+    "1.6 Write property test for `init` rejection without side effects": {
+      "status": "passed",
+      "lastRunTimestamp": 1795800785997
+    },
+    "1.4 Write property test for experiment name validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795800788494
+    },
+    "3.3 Write property test for invalid config field naming": {
+      "status": "passed",
+      "lastRunTimestamp": 1795801166914
+    },
+    "3.2 Write property test for config round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1795801182945
+    },
+    "4.3 Write property test for progress records at generation boundaries": {
+      "status": "passed",
+      "lastRunTimestamp": 1795801269257
+    },
+    "4.5 Write property test for dry-run determinism and byte-identity": {
+      "status": "passed",
+      "lastRunTimestamp": 1795801285486
+    },
+    "4.4 Write property test for resume from the first incomplete generation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795801293643
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `evosteer/service.py` with `ServiceResult`, the shared experiment-name validator (moved `_EXP_NAME_RE`), and `run_preflight_checks`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799622826
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799628186
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799700168
+      }
+    ],
+    "1.2 Move `init`, `run`, `resume`, `report`, `eval-heldout` orchestration and `run_generations` into `service.py`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799623689
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799702310
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799922052
+      }
+    ],
+    "1.3 Rewrite the `cmd_*` functions in `cli.py` as thin wrappers over `service.py`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799623768
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799924210
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800720307
+      }
+    ],
+    "2. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799623814
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800799262
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801077572
+      }
+    ],
+    "3.1 Add the inline-dict path for `init` and confirm parse errors name the offending field": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799623900
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801094378
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801128861
+      }
+    ],
+    "4.1 Implement Progress_Record writing in `service.py`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799623959
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801137113
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801188952
+      }
+    ],
+    "4.2 Verify dry-run mode uses fake runners, skips preflight and makes no network calls": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799623997
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801192519
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801234271
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624039
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801302718
+      },
+      {
+        "executionId": "ba64bbcc-85b9-43ad-ade6-e20aa196572b",
+        "chatSessionId": "sess_aa5fbcb5-1aef-4e51-9e1e-0f2d269cd14c",
+        "timestamp": 1795801502000
+      },
+      {
+        "executionId": "ba64bbcc-85b9-43ad-ade6-e20aa196572b",
+        "chatSessionId": "sess_aa5fbcb5-1aef-4e51-9e1e-0f2d269cd14c",
+        "timestamp": 1795801766147
+      }
+    ],
+    "6.1 Create `evosteer/jobs.py` with `JobRecord` and `JobManager`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624078
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802519
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801806452
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802115281
+      }
+    ],
+    "7.1 Add the `mcp` dependency and create `evosteer/mcp_server.py` with the `FastMCP` app and shared guards": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624123
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802573
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802117458
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802200250
+      }
+    ],
+    "7.2 Implement the `init`, `report` and `experiment_status` tools": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624162
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802612
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802203778
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802333177
+      }
+    ],
+    "7.3 Implement the `run`, `resume`, `eval_heldout`, `job_status` and `cancel_job` tools": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624248
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802647
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802335392
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802495924
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624298
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802682
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802498038
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802764185
+      }
+    ],
+    "9.1 Create `evosteer/dashboard_routes.py` with `register_routes`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624339
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802723
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802766840
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802896023
+      }
+    ],
+    "9.2 Add the dashboard UI entry and page definition under `dashboard/`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624377
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802795
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802899389
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803256118
+      }
+    ],
+    "10.1 Create `app.json` and `agents/evosteer-agent.json`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624416
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802833
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802767558
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802896825
+      }
+    ],
+    "10.2 Implement the install command (`evosteer crew-install`)": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624453
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802870
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802900125
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803256936
+      }
+    ],
+    "11.1 Add a README section for Crew_App": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624489
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802909
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803264389
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803324145
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795799624527
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795801802946
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803326515
+      },
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803596387
+      }
+    ],
+    "1. Extract the shared service layer from `cli.py`": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800720410
+      }
+    ],
+    "1.4 Write property test for experiment name validation": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800742414
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800751640
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800794985
+      }
+    ],
+    "1.5 Write property test for preflight failure enumeration": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800743191
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800751718
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800795788
+      }
+    ],
+    "1.6 Write property test for `init` rejection without side effects": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800743650
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800751781
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795800796354
+      }
+    ],
+    "3.2 Write property test for config round-trip": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801081783
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801136832
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801189744
+      }
+    ],
+    "3.3 Write property test for invalid config field naming": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801082065
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801136900
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801190333
+      }
+    ],
+    "4.3 Write property test for progress records at generation boundaries": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801082622
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801234917
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801300519
+      }
+    ],
+    "4.4 Write property test for resume from the first incomplete generation": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801083415
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801235608
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801301311
+      }
+    ],
+    "4.5 Write property test for dry-run determinism and byte-identity": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801084218
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801236266
+      },
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801302100
+      }
+    ],
+    "6.2 Write stateful property test for the job manager": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801086678
+      }
+    ],
+    "6.3 Write property test for cancellation": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801086750
+      }
+    ],
+    "6.4 Write property test for crash recovery": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801086832
+      }
+    ],
+    "6.5 Write property test for budget exhaustion": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801087112
+      }
+    ],
+    "6.6 Write property test for stall detection": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801087920
+      }
+    ],
+    "7.4 Write property test for schema violation reporting": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801088464
+      }
+    ],
+    "7.5 Write property test for `max_runs` rejection": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801089264
+      }
+    ],
+    "7.6 Write property test for remaining budget reporting": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801090061
+      }
+    ],
+    "7.7 Write property test for secret masking": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801090863
+      }
+    ],
+    "7.8 Write property test for the sandbox warning": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801091414
+      }
+    ],
+    "7.9 Write unit and integration tests for the tools": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801092213
+      }
+    ],
+    "9.3 Write unit tests for the dashboard route": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801093018
+      }
+    ],
+    "10.3 Write tests for installer idempotency, version mismatch and agent file contents": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801093827
+      }
+    ],
+    "3. Config parsing and printing": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801128904
+      }
+    ],
+    "4. Progress recording and dry-run guarantees": [
+      {
+        "executionId": "b12586b0-07d5-4d32-a082-1c0e3e1485d7",
+        "chatSessionId": "sess_2a8571ed-a098-43f8-b8c6-6e40a9e90f5e",
+        "timestamp": 1795801234336
+      }
+    ],
+    "6. Job manager": [
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802115340
+      }
+    ],
+    "7. MCP Tool_Server": [
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795802495964
+      }
+    ],
+    "9. Dashboard page": [
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803256204
+      }
+    ],
+    "10. Crew manifest, agent definition and installer": [
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803256982
+      }
+    ],
+    "11. Documentation": [
+      {
+        "executionId": "04290c4f-3183-4f5c-9a41-11b2aae7f039",
+        "chatSessionId": "sess_09f281a4-c32a-410f-a4be-323f8f2b9496",
+        "timestamp": 1795803324210
+      }
+    ]
+  }
+}

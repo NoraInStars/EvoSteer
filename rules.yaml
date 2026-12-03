@@ -1,0 +1,58 @@
+# Initial rule pool for evosteer.
+# hand_written control genome subset (set in experiment.yaml `hand_written`):
+#   test-first, run-after-edit, read-before-edit, small-diffs, preserve-behavior,
+#   follow-conventions, no-new-deps, check-cli-usage
+- id: test-first
+  category: testing
+  text: Before editing code, read the task and write or update a test that captures the expected behaviour, then make it pass.
+- id: run-after-edit
+  category: workflow
+  text: After every edit, run the project's tests or the program itself and fix failures before finishing.
+- id: read-before-edit
+  category: workflow
+  text: Read the relevant source files and any README before changing anything, so edits fit the existing structure.
+- id: small-diffs
+  category: workflow
+  text: Keep changes minimal and focused on the task. Do not refactor or reformat code that the task does not require you to touch.
+- id: preserve-behavior
+  category: testing
+  text: Do not change existing public function names, signatures or documented output formats unless the task explicitly asks for it.
+- id: edge-cases
+  category: testing
+  text: Test boundary inputs such as zero, negative numbers, empty values and very large values, and handle them explicitly.
+- id: reproduce-bug-first
+  category: testing
+  text: When fixing a bug, first reproduce it with a failing test or command, then fix it and confirm the test passes.
+- id: run-full-suite
+  category: testing
+  text: Before finishing, run the complete existing test suite, not only the tests you added, and make sure nothing regressed.
+- id: plan-first
+  category: workflow
+  text: Write a short plan of the steps needed before starting, then work through the steps in order.
+- id: verify-requirements
+  category: workflow
+  text: Re-read the task statement at the end and check each stated requirement against the final behaviour before stopping.
+- id: follow-conventions
+  category: style
+  text: Match the naming, formatting and structure of the surrounding code instead of introducing a new style.
+- id: type-hints
+  category: style
+  text: Add type hints to new Python functions and keep them consistent with the type hints already in the file.
+- id: docstrings
+  category: style
+  text: Give every new public function a one-line docstring that states what it does and what it returns.
+- id: clear-names
+  category: style
+  text: Use descriptive names for variables and functions. Avoid single-letter names outside short loops.
+- id: no-new-deps
+  category: tooling
+  text: Use only the Python standard library and packages already used by the project. Do not add new dependencies.
+- id: check-cli-usage
+  category: tooling
+  text: For command line programs, run them with sample arguments, including invalid ones, and check the exit code and the output.
+- id: use-pytest
+  category: tooling
+  text: Run tests with pytest and read the failure output carefully before changing code in response.
+- id: use-search
+  category: tooling
+  text: Use search tools to find all usages of a name before renaming or changing it, and update every usage.

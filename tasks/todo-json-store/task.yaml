@@ -1,0 +1,4 @@
+split: train
+timeout_s: 180
+test_timeout_s: 60
+expected_tests: 11

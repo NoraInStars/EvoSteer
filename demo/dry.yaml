@@ -1,0 +1,35 @@
+# EvoSteer demo: dry run. No kiro-cli calls, no credits. Used by the `demo` tool (mode "dry").
+# Paths resolve against this file's folder.
+name: demo-dry
+seed: 42
+tasks_dir: ../tasks
+pool_path: ../rules.yaml
+population_size: 4
+elite_k: 2
+generations: 3
+repeats: 1
+heldout_repeats: 1
+p_crossover: 0.7
+p_llm: 0.3
+tournament_size: 2
+hand_written:
+  - test-first
+  - run-after-edit
+  - read-before-edit
+  - small-diffs
+  - preserve-behavior
+  - follow-conventions
+  - no-new-deps
+  - check-cli-usage
+eval:
+  workers: 2
+  max_retries: 0
+  backoff_s: 1.0
+  racing: true
+budget_max_runs: 300
+runner:
+  binary: kiro-cli
+  auth: auto
+isolation:
+  isolate_home: true
+  docker: false

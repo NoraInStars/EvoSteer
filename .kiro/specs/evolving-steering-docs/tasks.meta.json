@@ -1,0 +1,1460 @@
+{
+  "pbtResults": {
+    "3.5 Write property test for ANSI stripping": {
+      "status": "passed",
+      "lastRunTimestamp": 1795378393872
+    },
+    "3.4 Write property test for prompt placement": {
+      "status": "passed",
+      "lastRunTimestamp": 1795378402314
+    },
+    "8.6 Write shared Hypothesis strategies and the rendering property test": {
+      "status": "passed",
+      "lastRunTimestamp": 1795379297466
+    },
+    "10.2 Write property test for genome validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795379945562
+    },
+    "10.3 Write property test for serialization": {
+      "status": "passed",
+      "lastRunTimestamp": 1795379948604
+    },
+    "10.10 Write property test for score bounds and harness-error exclusion": {
+      "status": "passed",
+      "lastRunTimestamp": 1795380832540
+    },
+    "10.9 Write property test for racing soundness": {
+      "status": "passed",
+      "lastRunTimestamp": 1795380836041
+    },
+    "10.8 Write property test for the budget cap": {
+      "status": "passed",
+      "lastRunTimestamp": 1795380898383
+    },
+    "10.11 Write property test for hidden-test invisibility": {
+      "status": "passed",
+      "lastRunTimestamp": 1795380904928
+    },
+    "10.7 Write property test for caching": {
+      "status": "passed",
+      "lastRunTimestamp": 1795381136087
+    },
+    "12.5 Write property test for crossover genes": {
+      "status": "passed",
+      "lastRunTimestamp": 1795382118457
+    },
+    "12.7 Write property test for seeded determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1795382503609
+    },
+    "13.4 Write property test for monotone best fitness": {
+      "status": "passed",
+      "lastRunTimestamp": 1795383189519
+    },
+    "13.5 Write property test for population size": {
+      "status": "passed",
+      "lastRunTimestamp": 1795383201726
+    },
+    "13.6 Write property test for resume equivalence": {
+      "status": "passed",
+      "lastRunTimestamp": 1795383202997
+    },
+    "15.4 Write property test for mutator parsing": {
+      "status": "passed",
+      "lastRunTimestamp": 1795383618583
+    },
+    "15.5 Write property test for failure summaries": {
+      "status": "passed",
+      "lastRunTimestamp": 1795383625457
+    },
+    "15.6 Write property test for LLM mutation validity": {
+      "status": "passed",
+      "lastRunTimestamp": 1795384337119
+    },
+    "15.7 Write property test for pool growth": {
+      "status": "passed",
+      "lastRunTimestamp": 1795384338894
+    }
+  },
+  "executionHistory": {
+    "1.1 Create package skeleton, test configuration and I/O helpers": [
+      {
+        "executionId": "8a99dc2e-b4c7-4f6e-ba49-3dca33fe54b0",
+        "chatSessionId": "sess_f5e38c54-ad03-4ba2-b2df-ca2546b59e2a",
+        "timestamp": 1795376084595
+      },
+      {
+        "executionId": "8a99dc2e-b4c7-4f6e-ba49-3dca33fe54b0",
+        "chatSessionId": "sess_f5e38c54-ad03-4ba2-b2df-ca2546b59e2a",
+        "timestamp": 1795376139454
+      }
+    ],
+    "1. Set up project structure and shared helpers": [
+      {
+        "executionId": "8a99dc2e-b4c7-4f6e-ba49-3dca33fe54b0",
+        "chatSessionId": "sess_f5e38c54-ad03-4ba2-b2df-ca2546b59e2a",
+        "timestamp": 1795376139545
+      }
+    ],
+    "2.1 Implement `evosteer/tasks.py`": [
+      {
+        "executionId": "3d29a78b-5f28-4e24-87b3-9a1dc9935674",
+        "chatSessionId": "sess_4c725f6b-fca0-4c15-873a-ff22f720c3af",
+        "timestamp": 1795376238241
+      },
+      {
+        "executionId": "3d29a78b-5f28-4e24-87b3-9a1dc9935674",
+        "chatSessionId": "sess_4c725f6b-fca0-4c15-873a-ff22f720c3af",
+        "timestamp": 1795376329690
+      }
+    ],
+    "2.2 Create benchmark task `tasks/fizzbuzz-cli/`": [
+      {
+        "executionId": "3d29a78b-5f28-4e24-87b3-9a1dc9935674",
+        "chatSessionId": "sess_4c725f6b-fca0-4c15-873a-ff22f720c3af",
+        "timestamp": 1795376335478
+      },
+      {
+        "executionId": "3d29a78b-5f28-4e24-87b3-9a1dc9935674",
+        "chatSessionId": "sess_4c725f6b-fca0-4c15-873a-ff22f720c3af",
+        "timestamp": 1795376494848
+      }
+    ],
+    "2. Benchmark task loading and the first task": [
+      {
+        "executionId": "3d29a78b-5f28-4e24-87b3-9a1dc9935674",
+        "chatSessionId": "sess_4c725f6b-fca0-4c15-873a-ff22f720c3af",
+        "timestamp": 1795376494920
+      }
+    ],
+    "1.2 Write unit tests for util helpers": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518140
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376526737
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376585440
+      }
+    ],
+    "2.3 Write unit tests for task loading": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518210
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376591727
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378335638
+      }
+    ],
+    "3.1 Implement runner data types and pure helpers in `evosteer/runner.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518280
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376527423
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376585919
+      }
+    ],
+    "3.2 Implement `KiroRunner.run` and fingerprint": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518340
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376592413
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378336362
+      }
+    ],
+    "3.3 Implement `FakeOutcome`, `FakeCall` and `FakeRunner` in `evosteer/runner.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518411
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378340677
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378450183
+      }
+    ],
+    "3.4 Write property test for prompt placement": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518503
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378341185
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378450946
+      }
+    ],
+    "3.5 Write property test for ANSI stripping": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518558
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378341992
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378451496
+      }
+    ],
+    "3.6 Write unit tests for runner helpers": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518631
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378457750
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378733285
+      }
+    ],
+    "4.1 Implement `IsolationConfig`, `Workspace` and `LocalSandbox` in `evosteer/sandbox.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518689
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376593046
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378335162
+      }
+    ],
+    "4.2 Implement `DockerSandbox` in `evosteer/sandbox.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518741
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378342784
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378452274
+      }
+    ],
+    "4.3 Write unit tests for sandbox": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518819
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378458380
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378733897
+      }
+    ],
+    "5.1 Implement `evosteer/scorer.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518872
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378343399
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378453137
+      }
+    ],
+    "5.2 Write unit tests for scorer": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376518928
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378459190
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378735111
+      }
+    ],
+    "6.1 Write offline end-to-end loop test": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519020
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378459747
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378734716
+      }
+    ],
+    "6.2 Write opt-in real-Kiro day-one checks": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519090
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378739420
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378820435
+      }
+    ],
+    "6.3 Record day-one findings in runner defaults and `experiment.yaml`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519154
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378824372
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378854135
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519213
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386479168
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386750741
+      }
+    ],
+    "8.1 Implement core of `evosteer/genome.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519268
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378857967
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379101253
+      }
+    ],
+    "8.2 Create the initial rule pool `rules.yaml`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519338
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378858058
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379102029
+      }
+    ],
+    "8.3 Add three more small train benchmark tasks": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519391
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378858591
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379102663
+      }
+    ],
+    "8.4 Implement `evosteer/config.py` and extend `experiment.yaml`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519449
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379107099
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379469722
+      }
+    ],
+    "8.5 Write opt-in feasibility test": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519499
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379472766
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379761538
+      }
+    ],
+    "8.6 Write shared Hypothesis strategies and the rendering property test": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519555
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379107869
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379469050
+      }
+    ],
+    "8.7 Write unit tests for pool loading and rendering": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519634
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379108553
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379470321
+      }
+    ],
+    "8.8 Write unit tests for config validation": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519694
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379473291
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379762314
+      }
+    ],
+    "9. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519751
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386755419
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386758308
+      }
+    ],
+    "10.1 Complete `evosteer/genome.py` with validation and persistence": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519811
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379765235
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379887458
+      }
+    ],
+    "10.2 Write property test for genome validation": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519922
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379891174
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380180593
+      }
+    ],
+    "10.3 Write property test for serialization": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376519993
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379891956
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380181349
+      }
+    ],
+    "10.4 Implement evaluator data types, cache and budget in `evosteer/evaluate.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520051
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379765907
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379888266
+      }
+    ],
+    "10.5 Implement `run_job` in `evosteer/evaluate.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520116
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379892592
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380181962
+      }
+    ],
+    "10.6 Implement `evaluate` with racing in `evosteer/evaluate.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520188
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380184562
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380787355
+      }
+    ],
+    "10.7 Write property test for caching": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520242
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380791348
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381143620
+      }
+    ],
+    "10.8 Write property test for the budget cap": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520298
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380791463
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381144336
+      }
+    ],
+    "10.9 Write property test for racing soundness": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520356
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380791969
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381145150
+      }
+    ],
+    "10.10 Write property test for score bounds and harness-error exclusion": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520417
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380792728
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381145927
+      }
+    ],
+    "10.11 Write property test for hidden-test invisibility": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520473
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795380793424
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381146732
+      }
+    ],
+    "10.12 Write unit tests for the evaluator": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520542
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381147327
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381396366
+      }
+    ],
+    "11. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520600
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386761140
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386764050
+      }
+    ],
+    "12.1 Implement selection and initialization in `evosteer/evolve.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520651
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381399265
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381552139
+      }
+    ],
+    "12.2 Implement crossover, repair and structural mutation in `evosteer/evolve.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520723
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381555371
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381834604
+      }
+    ],
+    "12.3 Implement the mutator protocol and `breed`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520787
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381841038
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382327797
+      }
+    ],
+    "12.4 Write property test for mutation validity": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520842
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381841155
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382328528
+      }
+    ],
+    "12.5 Write property test for crossover genes": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520896
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381841242
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382329326
+      }
+    ],
+    "12.6 Write property test for elite survival": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376520952
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381555877
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381834867
+      }
+    ],
+    "12.7 Write property test for seeded determinism": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521030
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382332660
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382516623
+      }
+    ],
+    "12.8 Write unit tests for evolve": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521086
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382333447
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382517204
+      }
+    ],
+    "13.1 Implement CLI skeleton, preflight and `init` in `evosteer/cli.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521146
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382334082
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382515861
+      }
+    ],
+    "13.2 Implement `run_generations`, `cmd_run` and `--dry-run` in `evosteer/cli.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521221
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382520105
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383042619
+      }
+    ],
+    "13.3 Implement `cmd_resume` in `evosteer/cli.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521277
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383045484
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383130287
+      }
+    ],
+    "13.4 Write property test for monotone best fitness": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521338
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383133802
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383208867
+      }
+    ],
+    "13.5 Write property test for population size": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521401
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383134604
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383209579
+      }
+    ],
+    "13.6 Write property test for resume equivalence": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521460
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383135313
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383210386
+      }
+    ],
+    "13.7 Write unit tests for the CLI": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521586
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383135914
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383210822
+      }
+    ],
+    "14. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521645
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386766845
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386770005
+      }
+    ],
+    "15.1 Implement mutator parsing and prompt building in `evosteer/mutator.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521704
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383215482
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383548805
+      }
+    ],
+    "15.2 Implement `LlmMutator.mutate` in `evosteer/mutator.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521759
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383551964
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384262096
+      }
+    ],
+    "15.3 Wire the mutator into the generation loop in `evosteer/cli.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521816
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384271838
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384649905
+      }
+    ],
+    "15.4 Write property test for mutator parsing": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521890
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383552787
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384262609
+      }
+    ],
+    "15.5 Write property test for failure summaries": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376521943
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383553316
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384263401
+      }
+    ],
+    "15.6 Write property test for LLM mutation validity": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522004
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384272056
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384650067
+      }
+    ],
+    "15.7 Write property test for pool growth": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522061
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384272183
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384650213
+      }
+    ],
+    "15.8 Write unit tests for the mutator": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522113
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384272316
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384650316
+      }
+    ],
+    "15.9 Write opt-in real-Kiro mutator check": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522182
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384657221
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385367187
+      }
+    ],
+    "16. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522239
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386773023
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386775857
+      }
+    ],
+    "17.1 Add two small held-out benchmark tasks": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522293
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384657903
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385365608
+      }
+    ],
+    "17.2 Implement `evosteer/report.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522361
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384658671
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385368014
+      }
+    ],
+    "17.3 Implement `cmd_report` and `cmd_eval_heldout` in `evosteer/cli.py`": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522419
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385371429
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385672928
+      }
+    ],
+    "17.4 Implement the optional guard hook": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522473
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795384659354
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385366453
+      }
+    ],
+    "17.5 Apply secret masking to every artifact writer and log handler": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522528
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385676166
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386368253
+      }
+    ],
+    "17.6 Write unit tests for the report": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522584
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385371917
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385673124
+      }
+    ],
+    "17.7 Write dry-run end-to-end integration test": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522638
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386371727
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386473436
+      }
+    ],
+    "17.8 Write secret-leak test": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522721
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386372380
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386473651
+      }
+    ],
+    "18. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795376522774
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386779683
+      },
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386783644
+      }
+    ],
+    "3. Runner, run classification and FakeRunner": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378733444
+      }
+    ],
+    "4. Sandbox": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378733976
+      }
+    ],
+    "5. Scorer": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378735186
+      }
+    ],
+    "6. Day-one end-to-end loop (build step 1)": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795378854236
+      }
+    ],
+    "8. Baseline vs. hand-written feasibility (build step 2)": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795379762378
+      }
+    ],
+    "10. Genome validation, persistence and the evaluator (build step 3)": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795381396451
+      }
+    ],
+    "12. Evolutionary operators with structural mutation (build step 4)": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795382517294
+      }
+    ],
+    "13. Generation loop, CLI, dry run and resume": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795383210888
+      }
+    ],
+    "15. LLM-guided mutator (build step 5)": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795385367309
+      }
+    ],
+    "17. Report, held-out evaluation and polish (build step 6)": [
+      {
+        "executionId": "a319119f-042e-43ad-bf05-3c0a6472c611",
+        "chatSessionId": "sess_2e3a3bfb-292a-4ac2-9e7c-99ad88360ae0",
+        "timestamp": 1795386473737
+      }
+    ]
+  }
+}

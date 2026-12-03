@@ -1,0 +1,11 @@
+{
+  "job-19517cc079be": {
+    "action": "demo",
+    "experiment": "demo-live-20261203-155358",
+    "last_progress_at": null,
+    "pid": 32900,
+    "reason": null,
+    "started_at": "2026-12-03T15:53:58Z",
+    "state": "succeeded"
+  }
+}
