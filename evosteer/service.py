@@ -12,12 +12,13 @@ import shutil
 import subprocess
 import tempfile
 from collections.abc import Callable, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import report
+from . import report, run_lock
 from .config import (
     SECRET_FIELD,
     ConfigError,
@@ -338,6 +339,23 @@ def make_progress_writer(
         append_jsonl(path, rec, mask=True)
 
     return write
+
+
+@contextmanager
+def _locked(exp_dir: Path, should_cancel: Callable[[], bool] | None):
+    """Hold the experiment's run.lock; yield a should_cancel that also honours STOP_REQUESTED."""
+    try:
+        lock = run_lock.acquire(exp_dir)
+    except run_lock.RunLockError as e:
+        raise ServiceError(str(e)) from e
+
+    def cancel() -> bool:
+        return lock.stop_requested() or bool(should_cancel and should_cancel())
+
+    try:
+        yield cancel
+    finally:
+        lock.release()
 
 
 def _fail(e: ServiceError | ConfigError) -> ServiceResult:
@@ -823,10 +841,11 @@ def run_experiment(
     try:
         exp_dir, cfg = _load_experiment(exp, runs_dir)
         target = _target_generations(cfg, generations, max_runs)
-        warnings = _preflight(cfg, dry_run, kiro_cli_check)
-        return _run_loop(exp_dir, cfg, 0, target, dry_run=dry_run, max_runs=max_runs,
-                         on_generation=on_generation, should_cancel=should_cancel,
-                         warnings=warnings, runner_factory=runner_factory)
+        with _locked(exp_dir, should_cancel) as cancel:
+            warnings = _preflight(cfg, dry_run, kiro_cli_check)
+            return _run_loop(exp_dir, cfg, 0, target, dry_run=dry_run, max_runs=max_runs,
+                             on_generation=on_generation, should_cancel=cancel,
+                             warnings=warnings, runner_factory=runner_factory)
     except (ServiceError, ConfigError) as e:
         return _fail(e)
 
@@ -843,33 +862,40 @@ def resume_experiment(
     try:
         exp_dir, cfg = _load_experiment(exp, runs_dir)
         target = _target_generations(cfg, generations, max_runs)
-        highest = highest_complete_gen(exp_dir)
-        start_gen = 0 if highest is None else highest + 1
-        if start_gen >= target:
-            return ServiceResult(
-                True, EXIT_OK,
-                f"nothing to do: generations up to {target} are already complete in {exp_dir}",
-                {"exp_dir": str(exp_dir), "generations_completed": start_gen,
-                 "cancelled": False, "warnings": []},
-            )
-        pop_path = gen_dir_of(exp_dir, start_gen) / "population.json"
-        if not pop_path.is_file():
-            raise ServiceError(f"missing starting population: {pop_path} does not exist")
-
-        cap = max_runs if max_runs is not None else cfg.budget_max_runs
-        used = BudgetGuard.load(exp_dir / "budget.json", cap, cfg.budget_max_credits).used
-        if used >= cap:
-            raise ServiceError(
-                f"budget exhausted: used {used} of max_runs {cap}. "
-                f"Raise the cap with: evosteer resume {exp} --max-runs <N>",
-                EXIT_BUDGET,
-            )
-        warnings = _preflight(cfg, dry_run, kiro_cli_check)
-        return _run_loop(exp_dir, cfg, start_gen, target, dry_run=dry_run, max_runs=cap,
-                         on_generation=on_generation, should_cancel=should_cancel,
-                         warnings=warnings, runner_factory=runner_factory)
+        with _locked(exp_dir, should_cancel) as cancel:
+            return _resume_locked(exp, exp_dir, cfg, target, generations, max_runs, dry_run,
+                                  on_generation, cancel, runner_factory, kiro_cli_check)
     except (ServiceError, ConfigError) as e:
         return _fail(e)
+
+
+def _resume_locked(exp, exp_dir, cfg, target, generations, max_runs, dry_run,
+                   on_generation, should_cancel, runner_factory, kiro_cli_check) -> ServiceResult:
+    highest = highest_complete_gen(exp_dir)
+    start_gen = 0 if highest is None else highest + 1
+    if start_gen >= target:
+        return ServiceResult(
+            True, EXIT_OK,
+            f"nothing to do: generations up to {target} are already complete in {exp_dir}",
+            {"exp_dir": str(exp_dir), "generations_completed": start_gen,
+             "cancelled": False, "warnings": []},
+        )
+    pop_path = gen_dir_of(exp_dir, start_gen) / "population.json"
+    if not pop_path.is_file():
+        raise ServiceError(f"missing starting population: {pop_path} does not exist")
+
+    cap = max_runs if max_runs is not None else cfg.budget_max_runs
+    used = BudgetGuard.load(exp_dir / "budget.json", cap, cfg.budget_max_credits).used
+    if used >= cap:
+        raise ServiceError(
+            f"budget exhausted: used {used} of max_runs {cap}. "
+            f"Raise the cap with: evosteer resume {exp} --max-runs <N>",
+            EXIT_BUDGET,
+        )
+    warnings = _preflight(cfg, dry_run, kiro_cli_check)
+    return _run_loop(exp_dir, cfg, start_gen, target, dry_run=dry_run, max_runs=cap,
+                     on_generation=on_generation, should_cancel=should_cancel,
+                     warnings=warnings, runner_factory=runner_factory)
 
 
 # ---- report / status -----------------------------------------------------------------
@@ -1087,7 +1113,12 @@ def eval_heldout(
     single pass with no generation boundary.
     """
     try:
-        return _eval_heldout(exp, repeats, dry_run, runs_dir, should_cancel,
-                             runner_factory, kiro_cli_check)
+        exp_dir = _exp_dir(runs_dir, exp)
+        if not (exp_dir / "config.json").is_file():
+            raise ServiceError(
+                f"experiment {exp!r} not found: {exp_dir / 'config.json'} does not exist")
+        with _locked(exp_dir, should_cancel) as cancel:
+            return _eval_heldout(exp, repeats, dry_run, runs_dir, cancel,
+                                 runner_factory, kiro_cli_check)
     except (ServiceError, ConfigError) as e:
         return _fail(e)
