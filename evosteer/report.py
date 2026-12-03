@@ -67,6 +67,36 @@ class HeldoutRow:
 
 # ---- history -------------------------------------------------------------------------
 
+DRY_BANNER = (
+    "> **Synthetic dry-run scores.** These numbers come from a hash of the steering text, "
+    "not from real agent runs. They test the pipeline, not steering quality."
+)
+
+
+def _read_dry_flag(path: Path) -> bool | None:
+    try:
+        v = json.loads(path.read_text(encoding="utf-8")).get("dry_run")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return v if isinstance(v, bool) else None
+
+
+def experiment_mode(exp_dir: Path) -> str | None:
+    """'dry' or 'live' as recorded by the first run, or None when unknown (old experiments).
+
+    Reads generation.json of completed generations, then budget.json as a fallback.
+    """
+    exp_dir = Path(exp_dir)
+    for n in _complete_generations(exp_dir):
+        flag = _read_dry_flag(exp_dir / f"gen_{n:03d}" / "generation.json")
+        if flag is not None:
+            return "dry" if flag else "live"
+    flag = _read_dry_flag(exp_dir / "budget.json")
+    if flag is not None:
+        return "dry" if flag else "live"
+    return None
+
+
 
 def _complete_generations(exp_dir: Path) -> list[int]:
     out: list[int] = []
@@ -275,7 +305,11 @@ def _build_markdown(
     best_generation: int | None,
 ) -> str:
     last = history[-1]
-    lines = [f"# Report: {Path(exp_dir).name}", ""]
+    dry = experiment_mode(exp_dir) == "dry"
+    lines = [DRY_BANNER, ""] if dry else []
+    lines += [f"# Report: {Path(exp_dir).name}", ""]
+    if dry:
+        lines.append("- dry_run: true (synthetic scores)")
     lines.append(f"- Completed generations: {len(history)} (last: {last.generation})")
     lines.append(f"- Best genome: `{best.genome_id}` ({len(best.rule_ids)} rules)")
     lines.append(f"- Total runs: {last.budget_used}")

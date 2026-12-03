@@ -203,6 +203,7 @@ class BudgetGuard:
         self._used = used
         self._credits = credits
         self.path = Path(path) if path is not None else None
+        self.dry_run: bool | None = None  # recorded in budget.json when known
         self._lock = threading.Lock()
 
     @property
@@ -232,32 +233,41 @@ class BudgetGuard:
             self._credits += float(c)
             self._save_locked()
 
+    def _doc_locked(self) -> dict:
+        doc: dict = {"used": self._used, "credits": self._credits}
+        if self.dry_run is not None:
+            doc["dry_run"] = self.dry_run
+        return doc
+
     def _save_locked(self) -> None:
         if self.path is not None:
-            atomic_write(self.path, mask_secret(
-                canonical_json({"used": self._used, "credits": self._credits})))
+            atomic_write(self.path, mask_secret(canonical_json(self._doc_locked())))
 
     def save(self, path: str | Path | None = None) -> None:
         target = Path(path) if path is not None else self.path
         if target is None:
             return
         with self._lock:
-            atomic_write(target, mask_secret(
-                canonical_json({"used": self._used, "credits": self._credits})))
+            atomic_write(target, mask_secret(canonical_json(self._doc_locked())))
 
     @classmethod
     def load(cls, path: str | Path, max_runs: int, max_credits: float | None = None) -> "BudgetGuard":
         """Resume from budget.json; a missing or unreadable file starts from zero."""
         p = Path(path)
         used, credits = 0, 0.0
+        dry: bool | None = None
         if p.exists():
             try:
                 d = json.loads(p.read_text(encoding="utf-8"))
                 used = int(d.get("used", 0))
                 credits = float(d.get("credits", 0.0))
+                if isinstance(d.get("dry_run"), bool):
+                    dry = d["dry_run"]
             except (ValueError, OSError, TypeError, AttributeError):
                 logger.warning("unreadable budget file %s; starting from zero", p)
-        return cls(max_runs, used=used, max_credits=max_credits, credits=credits, path=p)
+        guard = cls(max_runs, used=used, max_credits=max_credits, credits=credits, path=p)
+        guard.dry_run = dry
+        return guard
 
 
 # ---------------------------------------------------------------------------

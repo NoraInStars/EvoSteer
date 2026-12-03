@@ -68,7 +68,7 @@ def test_dry_run_end_to_end(tmp_path, monkeypatch, capsys):
         assert (d / "report" / name).is_file(), name
 
     md = (d / "report" / "report.md").read_text(encoding="utf-8")
-    assert md.lstrip().startswith("#")
+    assert md.startswith("> **Synthetic dry-run scores.**") and "\n# Report" in md
     assert "Held-out evaluation" in md
     assert "baseline" in md and "best" in md
     assert "Total runs" in md

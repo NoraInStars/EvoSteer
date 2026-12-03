@@ -425,6 +425,24 @@ def _load_experiment(exp: str, runs_dir: Path) -> tuple[Path, ExperimentConfig]:
     return exp_dir, load_snapshot(exp_dir / "config.json")
 
 
+def experiment_mode(exp_dir: Path) -> str | None:
+    """'dry', 'live' or None (unknown, e.g. an experiment made before the mode was recorded)."""
+    return report.experiment_mode(exp_dir)
+
+
+def _check_mode(exp: str, exp_dir: Path, dry_run: bool) -> None:
+    """Refuse to mix dry (synthetic) and live results in one experiment. Writes nothing."""
+    mode = experiment_mode(exp_dir)
+    if mode == "live" and dry_run:
+        raise ServiceError(
+            f"experiment {exp!r} has live results; dry runs would mix synthetic scores into it. "
+            "Init a new experiment for dry runs.")
+    if mode == "dry" and not dry_run:
+        raise ServiceError(
+            f"experiment {exp!r} has dry-run (synthetic) results; a live run would build on fake "
+            "scores. Init a new experiment for live runs.")
+
+
 def _target_generations(cfg: ExperimentConfig, generations: int | None, max_runs: int | None) -> int:
     target = generations if generations is not None else cfg.generations
     if target < 1:
@@ -671,6 +689,7 @@ def run_generations(
     base_pool = load_base_pool(exp_dir)
     cap = max_runs if max_runs is not None else cfg.budget_max_runs
     budget = BudgetGuard.load(exp_dir / "budget.json", cap, cfg.budget_max_credits)
+    budget.dry_run = bool(dry_run)
     cache = JsonlCache(exp_dir / "cache.jsonl")
     try:
         tasks = load_tasks(cfg.tasks_dir, "train")
@@ -775,6 +794,7 @@ def run_generations(
             "elite_ids": [g.genome_id for g in elites],
             "mutator_outcomes": [_outcome_to_json(o) for o in outcomes],
             "budget_used": budget.used,
+            "dry_run": bool(dry_run),
         }
         atomic_write(gdir / "generation.json",
                      mask_secret(json.dumps(summary, sort_keys=True, indent=2, ensure_ascii=False)) + "\n")
@@ -841,7 +861,9 @@ def run_experiment(
     try:
         exp_dir, cfg = _load_experiment(exp, runs_dir)
         target = _target_generations(cfg, generations, max_runs)
+        _check_mode(exp, exp_dir, dry_run)
         with _locked(exp_dir, should_cancel) as cancel:
+            _check_mode(exp, exp_dir, dry_run)
             warnings = _preflight(cfg, dry_run, kiro_cli_check)
             return _run_loop(exp_dir, cfg, 0, target, dry_run=dry_run, max_runs=max_runs,
                              on_generation=on_generation, should_cancel=cancel,
@@ -862,7 +884,9 @@ def resume_experiment(
     try:
         exp_dir, cfg = _load_experiment(exp, runs_dir)
         target = _target_generations(cfg, generations, max_runs)
+        _check_mode(exp, exp_dir, dry_run)
         with _locked(exp_dir, should_cancel) as cancel:
+            _check_mode(exp, exp_dir, dry_run)
             return _resume_locked(exp, exp_dir, cfg, target, generations, max_runs, dry_run,
                                   on_generation, cancel, runner_factory, kiro_cli_check)
     except (ServiceError, ConfigError) as e:
@@ -921,6 +945,7 @@ def experiment_status(exp: str, runs_dir: Path = DEFAULT_RUNS_DIR) -> ServiceRes
         highest = highest_complete_gen(exp_dir)
         best_fitness: float | None = None
         best_genome_id: str | None = None
+        mode = experiment_mode(exp_dir)
         if highest is not None:
             try:
                 summary = json.loads(
@@ -947,6 +972,7 @@ def experiment_status(exp: str, runs_dir: Path = DEFAULT_RUNS_DIR) -> ServiceRes
             "budget_used": used,
             "budget_cap": cfg.budget_max_runs,
             "remaining_runs": max(cfg.budget_max_runs - used, 0),
+            "dry_run": None if mode is None else mode == "dry",
         }
         return ServiceResult(
             True, EXIT_OK,
@@ -1027,6 +1053,7 @@ def _eval_heldout(
     hdir = exp_dir / "heldout"
     hdir.mkdir(parents=True, exist_ok=True)
     budget = BudgetGuard.load(exp_dir / "budget.json", cfg.budget_max_runs, cfg.budget_max_credits)
+    budget.dry_run = bool(dry_run)
     cache = JsonlCache(exp_dir / "cache.jsonl")
     runner: Runner = (runner_factory or _DEFAULT_FACTORIES).make_dry() if dry_run else (runner_factory or _DEFAULT_FACTORIES).make_kiro(cfg.runner)
     sandbox: Sandbox = (
@@ -1091,7 +1118,7 @@ def _eval_heldout(
                 "score": r.score, "cached": cached_flag.get(r.key.digest(), False),
             }, sort_keys=True, ensure_ascii=False))
     atomic_write(hdir / "results.jsonl", mask_secret("\n".join(lines) + ("\n" if lines else "")))
-    summary = {"repeats": n_rep, "rows": _heldout_rows(labeled, results)}
+    summary = {"repeats": n_rep, "dry_run": bool(dry_run), "rows": _heldout_rows(labeled, results)}
     atomic_write(hdir / "summary.json",
                  mask_secret(json.dumps(summary, sort_keys=True, indent=2, ensure_ascii=False)) + "\n")
     return ServiceResult(
@@ -1117,7 +1144,9 @@ def eval_heldout(
         if not (exp_dir / "config.json").is_file():
             raise ServiceError(
                 f"experiment {exp!r} not found: {exp_dir / 'config.json'} does not exist")
+        _check_mode(exp, exp_dir, dry_run)
         with _locked(exp_dir, should_cancel) as cancel:
+            _check_mode(exp, exp_dir, dry_run)
             return _eval_heldout(exp, repeats, dry_run, runs_dir, cancel,
                                  runner_factory, kiro_cli_check)
     except (ServiceError, ConfigError) as e:
