@@ -153,8 +153,12 @@ class JsonlCache:
         self.path = Path(path)
         self._lock = threading.Lock()
         self._index: dict[str, JobResult] = {}
-        for obj in read_jsonl(self.path):  # skips a bad last line with a warning
-            res = JobResult.from_dict(obj)
+        for obj in read_jsonl(self.path):  # tolerant: skips unparseable lines with a warning
+            try:
+                res = JobResult.from_dict(obj)
+            except (ValueError, KeyError, TypeError, AttributeError) as e:
+                logger.warning("skipping invalid cache record in %s: %s", self.path, e)
+                continue
             if res.status == Status.OK:
                 self._index[res.key.digest()] = res
 

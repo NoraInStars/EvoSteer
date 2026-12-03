@@ -60,27 +60,36 @@ def append_jsonl(path: str | Path, obj: Any, mask: bool = False) -> None:
     if mask:
         line = mask_secret(line)
     with _jsonl_lock:
-        with open(path, "ab") as f:
+        with open(path, "ab+") as f:
+            f.seek(0, os.SEEK_END)
+            if f.tell() > 0:
+                f.seek(-1, os.SEEK_END)
+                if f.read(1) != b"\n":  # a crash left a partial line; don't glue onto it
+                    f.write(b"\n")
+                f.seek(0, os.SEEK_END)
             f.write(line.encode("utf-8"))
             f.flush()
 
 
-def read_jsonl(path: str | Path) -> list[Any]:
-    """Read a JSONL file. An unparseable last line is skipped with a warning naming the file."""
+def read_jsonl(path: str | Path, strict: bool = False) -> list[Any]:
+    """Read a JSONL file, skipping unparseable lines with a warning naming file and line number.
+
+    With strict=True an unparseable line raises, except an unparseable last line (a torn write),
+    which is always skipped.
+    """
     path = Path(path)
     if not path.exists():
         return []
-    text = path.read_text(encoding="utf-8")
-    lines = [ln for ln in text.split("\n") if ln.strip()]
+    text = path.read_text(encoding="utf-8", errors="replace")
+    numbered = [(i, ln) for i, ln in enumerate(text.split("\n"), start=1) if ln.strip()]
     out: list[Any] = []
-    for i, ln in enumerate(lines):
+    for pos, (lineno, ln) in enumerate(numbered):
         try:
             out.append(json.loads(ln))
         except json.JSONDecodeError:
-            if i == len(lines) - 1:
-                logger.warning("skipping unparseable last line in %s", path)
-            else:
+            if strict and pos != len(numbered) - 1:
                 raise
+            logger.warning("skipping unparseable line %d in %s", lineno, path)
     return out
 
 
