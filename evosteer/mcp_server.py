@@ -6,6 +6,7 @@ Every result is passed through `mask_secret` before it is returned.
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
 import os
 import sys
@@ -159,7 +160,6 @@ def _with_location(result: dict[str, Any], runs_dir: Path, experiment: str) -> d
     return result
 
 
-@mcp.tool()
 def init(
     experiment: ExperimentName,
     config_path: Annotated[
@@ -201,7 +201,6 @@ def init(
     return _with_location(result_envelope(created), rdir, experiment)
 
 
-@mcp.tool()
 def report(experiment: ExperimentName, runs_dir: RunsDir = None) -> dict[str, Any]:
     """Write plots and diffs for an experiment and return the output directory path."""
     bad = guard_name(experiment)
@@ -215,7 +214,6 @@ def report(experiment: ExperimentName, runs_dir: RunsDir = None) -> dict[str, An
     )
 
 
-@mcp.tool()
 def experiment_status(experiment: ExperimentName, runs_dir: RunsDir = None) -> dict[str, Any]:
     """Read-only: completed generations, best fitness and budget usage of an experiment."""
     bad = guard_name(experiment)
@@ -325,7 +323,6 @@ def _start_job(
     return envelope("ok", warnings=warnings, data=data)
 
 
-@mcp.tool()
 def run(
     experiment: ExperimentName,
     generations: Annotated[Optional[int], Field(description="target generation count")] = None,
@@ -352,7 +349,6 @@ def run(
     return _start_job("run", experiment, rdir, dry_run, max_runs, make_target)
 
 
-@mcp.tool()
 def resume(
     experiment: ExperimentName,
     generations: Annotated[Optional[int], Field(description="target generation count")] = None,
@@ -389,7 +385,6 @@ def resume(
     )
 
 
-@mcp.tool()
 def eval_heldout(
     experiment: ExperimentName,
     repeats: Annotated[Optional[int], Field(description="repeats per task")] = None,
@@ -412,6 +407,22 @@ def eval_heldout(
         return target
 
     return _start_job("eval-heldout", experiment, rdir, dry_run, None, make_target)
+
+
+
+def _threaded(fn: Any) -> Any:
+    """Register an async twin of a blocking tool: same name, signature and docstring
+    (functools.wraps), body run in a worker thread so the event loop keeps serving
+    job_status and cancel_job. The plain `fn` stays importable and callable synchronously."""
+    @functools.wraps(fn)
+    async def wrapper(*args: Any, **kwargs: Any) -> Any:
+        return await asyncio.to_thread(fn, *args, **kwargs)
+
+    return mcp.tool(name=fn.__name__)(wrapper)
+
+
+for _fn in (init, report, experiment_status, run, resume, eval_heldout):
+    _threaded(_fn)
 
 
 DEMO_DIR = PROJECT_ROOT / "demo"
@@ -556,7 +567,7 @@ async def demo(mode: ModeParam, wait_s: WaitParam = DEMO_WAIT_DEFAULT_S) -> dict
     bad = _bad_mode(mode)
     if bad:
         return bad
-    started = _start_demo(mode)
+    started = await asyncio.to_thread(_start_demo, mode)
     if started["status"] != "ok":
         return started
     rdir = _runs_dir(None)
