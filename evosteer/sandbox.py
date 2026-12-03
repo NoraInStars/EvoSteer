@@ -197,6 +197,11 @@ class LocalSandbox:
         else:
             _rmtree(dest)
         shutil.copytree(task.tests_dir, dest)
+        # Manifest of the hidden files, so the scorer can tell them from agent-written ones.
+        shipped = sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file())
+        manifest = ws.root / ".eval" / "hidden_tests.json"
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps(shipped), encoding="utf-8")
 
     def command_prefix(self, ws: Workspace) -> list[str]:
         return []
