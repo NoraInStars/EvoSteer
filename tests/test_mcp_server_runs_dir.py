@@ -39,14 +39,16 @@ def test_blank_env_var_falls_back(other_cwd, monkeypatch):
     assert mcp_server.default_runs_dir() == (mcp_server.PROJECT_ROOT / "runs").resolve()
 
 
-def test_relative_paths_anchor_to_project_root(other_cwd):
+def test_relative_paths_anchor_to_project_root(other_cwd, monkeypatch):
+    monkeypatch.setenv(mcp_server.RUNS_DIRS_ENV, str(mcp_server.PROJECT_ROOT / "some"))
     assert mcp_server._runs_dir("some/runs") == (mcp_server.PROJECT_ROOT / "some/runs").resolve()
     assert mcp_server._anchored("experiment.yaml") == (
         mcp_server.PROJECT_ROOT / "experiment.yaml"
     ).resolve()
 
 
-def test_absolute_runs_dir_is_kept(other_cwd, tmp_path):
+def test_absolute_runs_dir_is_kept(other_cwd, tmp_path, monkeypatch):
+    monkeypatch.setenv(mcp_server.RUNS_DIRS_ENV, str(tmp_path))
     assert mcp_server._runs_dir(str(tmp_path)) == tmp_path.resolve()
 
 
@@ -74,9 +76,9 @@ def test_missing_experiment_error_names_the_directory(other_cwd, tmp_path, monke
     assert result["data"]["experiment_dir"] == str(runs.resolve() / "nope")
 
 
-def test_app_json_sets_absolute_runs_dir():
+def test_manifest_template_has_no_hardcoded_runs_dir():
     import json
-
-    manifest = json.loads((mcp_server.PROJECT_ROOT / "app.json").read_text(encoding="utf-8"))
-    env = manifest["mcpServers"]["evosteer-tools"]["env"]
-    assert Path(env[mcp_server.RUNS_DIR_ENV]).is_absolute()
+    manifest = json.loads(
+        (mcp_server.PROJECT_ROOT / "app.template.json").read_text(encoding="utf-8"))
+    env = manifest["mcpServers"]["evosteer-tools"].get("env", {})
+    assert mcp_server.RUNS_DIR_ENV not in env

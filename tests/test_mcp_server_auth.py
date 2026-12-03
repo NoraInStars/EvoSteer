@@ -22,6 +22,7 @@ def _cfg(auth="login"):
 
 def _start(probe_ok: bool, tmp_path):
     env = {k: v for k, v in os.environ.items() if k != "KIRO_API_KEY"}
+    env["EVOSTEER_RUNS_DIRS"] = str(tmp_path)
     probe = LoginProbeResult(probe_ok, "Google" if probe_ok else None, "not logged in; run kiro-cli login")
     with mock.patch.dict(os.environ, env, clear=True), \
             mock.patch.object(service, "_load_experiment", return_value=(tmp_path, _cfg())), \
@@ -68,6 +69,7 @@ def test_tool_parameter_lists_unchanged():
 def test_login_probe_failure_error_is_masked_and_mentions_login(tmp_path):
     secret = "s3cr3t-key-value"
     env = {k: v for k, v in os.environ.items() if k != "KIRO_API_KEY"}
+    env["EVOSTEER_RUNS_DIRS"] = str(tmp_path)
     env["KIRO_API_KEY"] = secret
     probe = LoginProbeResult(False, None, f"not logged in ({secret}); run kiro-cli login")
     with mock.patch.dict(os.environ, env, clear=True), \

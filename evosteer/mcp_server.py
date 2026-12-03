@@ -18,6 +18,7 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 
 from . import service
+from .config import check_runner_binary
 from .jobs import JOBS_FILE, TERMINAL_STATES, JobError, JobManager, JobTarget
 from .util import SECRET_ENV_VAR, install_log_masking, mask_secret
 
@@ -114,8 +115,40 @@ def default_runs_dir() -> Path:
     return _anchored(env) if env else (PROJECT_ROOT / "runs").resolve()
 
 
+RUNS_DIRS_ENV = "EVOSTEER_RUNS_DIRS"
+ALLOW_ANY_BINARY_ENV = "EVOSTEER_ALLOW_ANY_BINARY"
+MAX_RUNS_CEILING_ENV = "EVOSTEER_MAX_RUNS_CEILING"
+MAX_RUNS_CEILING_DEFAULT = 1000
+class ToolInputError(ValueError):
+    """A tool argument was rejected before anything ran or was written."""
+def _allowed_runs_roots() -> list[Path]:
+    roots = [default_runs_dir()]
+    for item in os.environ.get(RUNS_DIRS_ENV, "").split(os.pathsep):
+        if item.strip():
+            roots.append(_anchored(item.strip()))
+    return roots
 def _runs_dir(runs_dir: str | None) -> Path:
-    return _anchored(runs_dir) if runs_dir else default_runs_dir()
+    """Resolved runs directory; an explicit one must sit inside an allowed root."""
+    if not runs_dir:
+        return default_runs_dir()
+    p = _anchored(runs_dir)
+    for root in _allowed_runs_roots():
+        if p == root or root in p.parents:
+            return p
+    raise ToolInputError(
+        f"runs_dir: {str(p)!r} is outside the allowed roots; use the default runs directory "
+        f"or list its parent in {RUNS_DIRS_ENV} (separated by {os.pathsep!r}) in the server environment"
+    )
+def _guard_runs_dir(runs_dir: str | None) -> tuple[Path | None, dict[str, Any] | None]:
+    try:
+        return _runs_dir(runs_dir), None
+    except ToolInputError as e:
+        return None, error_envelope(str(e))
+def _binary_error(cfg_runner_binary: Any) -> str | None:
+    """Binary-name restriction for tool-originated configs; lifted by EVOSTEER_ALLOW_ANY_BINARY=1."""
+    if os.environ.get(ALLOW_ANY_BINARY_ENV, "").strip() == "1":
+        return None
+    return check_runner_binary(cfg_runner_binary)
 
 
 def _with_location(result: dict[str, Any], runs_dir: Path, experiment: str) -> dict[str, Any]:
@@ -147,7 +180,22 @@ def init(
     config: Path | dict[str, Any] = (
         _anchored(config_path) if config_path is not None else config_json
     )
-    rdir = _runs_dir(runs_dir)
+    rdir, bad = _guard_runs_dir(runs_dir)
+    if bad:
+        return bad
+    if isinstance(config, dict):
+        raw_runner = config.get("runner")
+        if isinstance(raw_runner, dict) and "binary" in raw_runner:
+            msg = _binary_error(raw_runner["binary"])
+            if msg:
+                return error_envelope(msg)
+    else:
+        try:
+            msg = _binary_error(service.load_config(config, check_files=False).runner.binary)
+        except Exception:  # an unreadable or invalid file is reported by init_experiment
+            msg = None
+        if msg:
+            return error_envelope(msg)
     # Inline configs resolve relative paths against the project root, like config_path does.
     created = service.init_experiment(experiment, config, rdir, base_dir=PROJECT_ROOT)
     return _with_location(result_envelope(created), rdir, experiment)
@@ -159,7 +207,9 @@ def report(experiment: ExperimentName, runs_dir: RunsDir = None) -> dict[str, An
     bad = guard_name(experiment)
     if bad:
         return bad
-    rdir = _runs_dir(runs_dir)
+    rdir, bad = _guard_runs_dir(runs_dir)
+    if bad:
+        return bad
     return _with_location(
         result_envelope(service.report_experiment(experiment, rdir)), rdir, experiment
     )
@@ -171,7 +221,9 @@ def experiment_status(experiment: ExperimentName, runs_dir: RunsDir = None) -> d
     bad = guard_name(experiment)
     if bad:
         return bad
-    rdir = _runs_dir(runs_dir)
+    rdir, bad = _guard_runs_dir(runs_dir)
+    if bad:
+        return bad
     return _with_location(
         result_envelope(service.experiment_status(experiment, rdir)), rdir, experiment
     )
@@ -180,10 +232,24 @@ def experiment_status(experiment: ExperimentName, runs_dir: RunsDir = None) -> d
 MAX_RUNS_MINIMUM = 1
 
 
+def max_runs_ceiling() -> int:
+    """Hard upper bound for max_runs: $EVOSTEER_MAX_RUNS_CEILING (positive int), else 1000."""
+    raw = os.environ.get(MAX_RUNS_CEILING_ENV, "").strip()
+    try:
+        value = int(raw) if raw else MAX_RUNS_CEILING_DEFAULT
+    except ValueError:
+        return MAX_RUNS_CEILING_DEFAULT
+    return value if value >= 1 else MAX_RUNS_CEILING_DEFAULT
 def _check_max_runs(max_runs: int | None) -> dict[str, Any] | None:
     if max_runs is not None and max_runs < MAX_RUNS_MINIMUM:
         return error_envelope(
             f"max_runs must be at least {MAX_RUNS_MINIMUM}, got {max_runs}"
+        )
+    ceiling = max_runs_ceiling()
+    if max_runs is not None and max_runs > ceiling:
+        return error_envelope(
+            f"max_runs {max_runs} exceeds the server ceiling {ceiling}; the operator can raise "
+            f"it with {MAX_RUNS_CEILING_ENV} in the server environment"
         )
     return None
 
@@ -210,6 +276,10 @@ def _start_job(
             runs_dir, experiment,
         )
 
+    if not dry_run:
+        msg = _binary_error(cfg.runner.binary)
+        if msg:
+            return error_envelope(msg)
     notes: list[str] = []
     failures = service.run_preflight_checks(cfg, dry_run, notes=notes)
     if failures:
@@ -267,8 +337,9 @@ def run(
     bad = guard_name(experiment) or _check_max_runs(max_runs)
     if bad:
         return bad
-    rdir = _runs_dir(runs_dir)
-
+    rdir, bad = _guard_runs_dir(runs_dir)
+    if bad:
+        return bad
     def make_target(job_id: Any) -> JobTarget:
         def target(should_cancel: Any) -> service.ServiceResult:
             writer = service.make_progress_writer(rdir, experiment, job_id())
@@ -293,7 +364,9 @@ def resume(
     bad = guard_name(experiment) or _check_max_runs(max_runs)
     if bad:
         return bad
-    rdir = _runs_dir(runs_dir)
+    rdir, bad = _guard_runs_dir(runs_dir)
+    if bad:
+        return bad
     try:
         exp_dir = service._exp_dir(rdir, experiment)
     except service.ServiceError as e:
@@ -327,8 +400,9 @@ def eval_heldout(
     bad = guard_name(experiment)
     if bad:
         return bad
-    rdir = _runs_dir(runs_dir)
-
+    rdir, bad = _guard_runs_dir(runs_dir)
+    if bad:
+        return bad
     def make_target(job_id: Any) -> JobTarget:
         def target(should_cancel: Any) -> service.ServiceResult:
             return service.eval_heldout(
@@ -501,6 +575,10 @@ def _start_demo(mode: str) -> dict[str, Any]:
         cfg = service.load_config(config_path)
     except service.ConfigError as e:
         return error_envelope(mask_secret(str(e)), getattr(e, "exit_code", service.EXIT_ERROR))
+    if not dry_run:
+        msg = _binary_error(cfg.runner.binary)
+        if msg:
+            return error_envelope(msg)
     # Preflight before init, so a failed login check leaves no half-made experiment behind.
     failures = service.run_preflight_checks(cfg, dry_run)
     if failures:
@@ -543,7 +621,7 @@ def cancel_job(job_id: Annotated[str, Field(description="job id to cancel")]) ->
 
 def recover_jobs(runs_dir: Path | None = None) -> list[str]:
     """Mark jobs left active by a dead process as failed/interrupted (before serving tools)."""
-    return JOB_MANAGER.recover_on_startup(_runs_dir(str(runs_dir)) if runs_dir else default_runs_dir())
+    return JOB_MANAGER.recover_on_startup(_anchored(runs_dir) if runs_dir else default_runs_dir())
 
 
 def preload_native_modules() -> None:

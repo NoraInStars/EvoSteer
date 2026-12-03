@@ -6,7 +6,7 @@ import dataclasses
 import json
 import re
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Mapping
 
 import yaml
@@ -126,6 +126,49 @@ def _section(raw: Mapping[str, Any], key: str, cls: type, errors: list[str],
     except TypeError as e:  # pragma: no cover - defensive
         errors.append(f"{key}: {e}")
         return cls()
+
+
+ENV_PASSTHROUGH_ALLOWED = frozenset({
+    "KIRO_API_KEY", "PATH", "SYSTEMROOT", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "HOME",
+    "USERPROFILE", "PATHEXT", "COMSPEC", "WINDIR", "LANG", "LC_ALL", "TZ",
+})
+_BINARY_STEM = "kiro-cli"
+_BINARY_SUFFIXES = ("", ".exe", ".cmd", ".bat", ".ps1")
+
+
+def check_runner_binary(binary: Any) -> str | None:
+    """Error text when `binary` is not a kiro-cli program name or absolute path, else None.
+
+    Pure name check with no environment access; the tool server lifts it with an env flag.
+    """
+    if not isinstance(binary, str) or not binary.strip():
+        return f"runner.binary: must be a non-empty string, got {binary!r}"
+    has_sep = "/" in binary or "\\" in binary
+    if has_sep and not (Path(binary).is_absolute() or PureWindowsPath(binary).is_absolute()
+                        or PurePosixPath(binary).is_absolute()):
+        return f"runner.binary: must be a bare program name or an absolute path, got {binary!r}"
+    name = re.split(r"[\\/]", binary)[-1].lower()
+    if not any(name == _BINARY_STEM + suf for suf in _BINARY_SUFFIXES):
+        return (f"runner.binary: the file name must be {_BINARY_STEM} "
+                f"(optionally .exe, .cmd, .bat or .ps1), got {binary!r}")
+    return None
+
+
+def _check_runner_fields(runner: Any, errors: list[str]) -> None:
+    if not isinstance(runner.binary, str) or not runner.binary.strip():
+        errors.append(f"runner.binary: must be a non-empty string, got {runner.binary!r}")
+    for key in ("extra_args", "trust_flags", "env_passthrough"):
+        v = getattr(runner, key)
+        if not isinstance(v, (list, tuple)) or not all(isinstance(i, str) for i in v):
+            errors.append(f"runner.{key}: must be a list of strings, got {v!r}")
+    pt = runner.env_passthrough
+    if isinstance(pt, (list, tuple)) and all(isinstance(i, str) for i in pt):
+        for name in pt:
+            if name.upper() not in ENV_PASSTHROUGH_ALLOWED:
+                errors.append(
+                    f"runner.env_passthrough: {name!r} is not allowed; allowed: "
+                    f"{', '.join(sorted(ENV_PASSTHROUGH_ALLOWED))}"
+                )
 
 
 def _check_type(errors: list[str], name: str, value: Any, ok: bool, expected: str) -> bool:
@@ -301,6 +344,7 @@ def parse_config(raw: Any, base_dir: Path | None = None, *, check_files: bool = 
             except re.error as e:
                 errors.append(f"runner.credit_regex: invalid regular expression ({e})")
 
+    _check_runner_fields(runner, errors)
     # Isolation (Req 18.7)
     if not isinstance(isolation.guard_hook, bool):
         errors.append(f"isolation.guard_hook: must be a boolean, got {isolation.guard_hook!r}")
