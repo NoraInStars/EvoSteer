@@ -27,7 +27,7 @@ Start each one as a new task with the `evosteer-agent`.
 > Call experiment_status for an experiment named ping and show me the result.
 
 Expected: an error saying `ping` doesn't exist, with `data.experiment_dir` under
-`D:\coding-and-modeling-stuff\python\hackathons\selfTraining\runs`. If the agent says it
+`<repo>\runs`. If the agent says it
 has no evosteer tools, the app isn't attached. See the troubleshooting section in
 `GETTING_STARTED_CREW.md`.
 
@@ -55,8 +55,8 @@ and nothing is created.
 
 ## Where the results are
 
-`D:\coding-and-modeling-stuff\python\hackathons\selfTraining\runs\demo-<mode>-<timestamp>\`
-(set by `EVOSTEER_RUNS_DIR` in `app.json`). The report is in its `report\` folder. Every
+`<repo>\runs\demo-<mode>-<timestamp>\`
+(the server default; `EVOSTEER_RUNS_DIR` overrides it). The report is in its `report\` folder. Every
 tool result also gives the path in `data.experiment_dir`.
 
 ## Changing the demo

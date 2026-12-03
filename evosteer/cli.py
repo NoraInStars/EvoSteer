@@ -162,6 +162,17 @@ def cmd_crew_install(manifest: Path | None = None, agents_dir: Path | None = Non
     return EXIT_OK
 
 
+def cmd_crew_manifest(template: Path | None = None, output: Path | None = None) -> int:
+    from . import crew_install
+    try:
+        out = crew_install.render_manifest(template, output)
+    except crew_install.InstallError as e:
+        print(f"error: {mask_secret(str(e))}", file=sys.stderr)
+        return EXIT_ERROR
+    print(f"manifest written: {out}")
+    return EXIT_OK
+
+
 def run_generations(exp_dir: Path, cfg: ExperimentConfig, start_gen: int, target_gen: int,
                     **kwargs) -> list[Genome]:
     """service.run_generations with ServiceError mapped to CliError (kept for direct callers)."""
@@ -209,6 +220,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--manifest", type=Path, default=None, help="path to app.json")
     s.add_argument("--agents-dir", type=Path, default=None, help="Kiro agents directory")
     s.add_argument("--mcp-config", type=Path, default=None, help="MCP registration JSON file")
+    s = sub.add_parser("crew-manifest",
+                       help="render app.template.json into app.json for this machine")
+    s.add_argument("--template", type=Path, default=None, help="path to app.template.json")
+    s.add_argument("--output", type=Path, default=None, help="app.json to write")
     return p
 
 
@@ -226,6 +241,8 @@ def _dispatch(ns: argparse.Namespace) -> int:
         return cmd_eval_heldout(ns.experiment, ns.repeats, ns.dry_run, runs_dir)
     if ns.command == "crew-install":
         return cmd_crew_install(ns.manifest, ns.agents_dir, ns.mcp_config)
+    if ns.command == "crew-manifest":
+        return cmd_crew_manifest(ns.template, ns.output)
     raise CliError(f"unknown command {ns.command!r}")
 
 

@@ -207,6 +207,7 @@ evosteer [--runs-dir DIR] run          <exp> [--generations N] [--max-runs N] [-
 evosteer [--runs-dir DIR] resume       <exp> [--generations N] [--max-runs N] [--dry-run]
 evosteer [--runs-dir DIR] eval-heldout <exp> [--repeats N] [--dry-run]
 evosteer [--runs-dir DIR] report       <exp>
+evosteer crew-manifest [--template app.template.json] [--output app.json]
 evosteer crew-install [--manifest app.json] [--agents-dir DIR] [--mcp-config FILE]
 ```
 
@@ -224,7 +225,7 @@ evosteer run grow --generations 4
 evosteer resume grow --generations 8 --max-runs 250
 
 # Use the same runs folder as Crew
-evosteer --runs-dir "D:/coding-and-modeling-stuff/python/hackathons/selfTraining/runs" run med-dry --dry-run
+evosteer --runs-dir "<repo>/runs" run med-dry --dry-run
 ```
 
 Ctrl+C stops after the current generation. Completed generations are kept, so use
@@ -396,7 +397,7 @@ added to `rules.yaml`.
 
 | Variable | Read by | Meaning |
 |---|---|---|
-| `EVOSTEER_RUNS_DIR` | Crew tool server | Default runs folder. `app.json` sets it to `<repo>/runs`. Without it the server uses `<repo>/runs` |
+| `EVOSTEER_RUNS_DIR` | Crew tool server | Default runs folder. Unset by default. Without it the server uses `<repo>/runs` |
 | `KIRO_API_KEY` | `api_key` / `auto` auth | API key. Environment only. Never shown, logged or accepted as a parameter |
 | `LOCALAPPDATA`, `APPDATA` | login auth | Where `kiro-cli` keeps its session (Windows). Passed to runs automatically |
 

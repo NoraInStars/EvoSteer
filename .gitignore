@@ -21,3 +21,6 @@ dashboard/node_modules/
 
 # Scratch files
 .tmp_*
+
+# Rendered per machine by `evosteer crew-manifest` (from app.template.json)
+app.json

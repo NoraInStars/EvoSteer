@@ -55,7 +55,7 @@ Preflight exits with code 3 when the probe fails. Work through these steps:
 
 ## Crew_App (Kiro Crew application)
 
-EvoSteer also runs as a Kiro Crew application: an agent (`agents/evosteer-agent.json`) plus an MCP tool server (`python -m evosteer.mcp_server`, registered as `evosteer-tools`). The manifest is `app.json`. The `evosteer` command keeps working and shares the same on-disk experiment layout.
+EvoSteer also runs as a Kiro Crew application: an agent (`agents/evosteer-agent.json`) plus an MCP tool server (`python -m evosteer.mcp_server`, registered as `evosteer-tools`). The committed manifest is `app.template.json`; run `evosteer crew-manifest` after cloning to render the git-ignored `app.json` for this machine, then `kirocrew app install <repo>`. The `evosteer` command keeps working and shares the same on-disk experiment layout.
 
 ### 1. Install the manifest
 
@@ -65,7 +65,7 @@ From the repository root, with the `evosteer` package installed in the Python yo
 evosteer crew-install
 ```
 
-This copies the agent file to `~/.kiro/agents/` and upserts the `mcpServers["evosteer-tools"]` entry in `~/.kiro/settings/mcp.json`. The `{PYTHON}` placeholder in `app.json` is replaced with the interpreter running the command. Running it twice leaves both locations unchanged.
+This copies the agent file to `~/.kiro/agents/` and upserts the `mcpServers["evosteer-tools"]` entry in `~/.kiro/settings/mcp.json`. The `{PYTHON}` placeholder in the manifest (`app.json`, or `app.template.json` when `app.json` is not rendered yet) is replaced with the interpreter running the command. Running it twice leaves both locations unchanged.
 
 Overrides:
 

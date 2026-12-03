@@ -6,11 +6,9 @@
   "agents": ["agents/evosteer-agent.json"],
   "mcpServers": {
     "evosteer-tools": {
-      "command": "D:/coding-and-modeling-stuff/python/hackathons/selfTraining/.venv/Scripts/python.exe",
+      "command": "{PYTHON}",
       "args": ["-m", "evosteer.mcp_server"],
-      "env": {
-        "EVOSTEER_RUNS_DIR": "D:/coding-and-modeling-stuff/python/hackathons/selfTraining/runs"
-      }
+      "env": {}
     }
   },
   "crons": [

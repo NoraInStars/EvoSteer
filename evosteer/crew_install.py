@@ -22,7 +22,28 @@ class InstallError(Exception):
 
 
 def default_manifest() -> Path:
-    return Path(__file__).resolve().parent.parent / "app.json"
+    """app.json when it exists, else app.template.json (rendered on the fly by install)."""
+    root = Path(__file__).resolve().parent.parent
+    app = root / "app.json"
+    return app if app.exists() else root / "app.template.json"
+
+
+def default_template() -> Path:
+    return Path(__file__).resolve().parent.parent / "app.template.json"
+
+
+def render_manifest(template: Path | None = None, output: Path | None = None,
+                    python: str | None = None) -> Path:
+    """Render app.template.json into app.json for this machine; returns the output path."""
+    template = Path(template) if template else default_template()
+    output = Path(output) if output else template.parent / "app.json"
+    python = (python or sys.executable).replace("\\", "/")
+    try:
+        data = json.loads(template.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise InstallError(f"cannot read template {template}: {e}") from e
+    _write_json_if_changed(output, _substitute(data, python))
+    return output
 
 
 def default_agents_dir() -> Path:

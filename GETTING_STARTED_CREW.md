@@ -1,6 +1,6 @@
 # Getting EvoSteer running in Kiro Crew
 
-Written for Windows with Git Bash, repo at `D:\coding-and-modeling-stuff\python\hackathons\selfTraining`.
+Written for Windows with Git Bash, repo at `<repo>` (your clone).
 Phases A to D need no API key and no credits. Phase E (real runs) uses your `kiro-cli login` session.
 
 Status of each claim: steps marked **(verified)** were run on this machine. Steps marked **(docs)** come from the
@@ -66,8 +66,8 @@ Keep the Gateway running in its own terminal for the rest of the guide.
 
 ## Phase C. Install and enable the EvoSteer app
 
-The repo's `app.json` is already edited for this **(verified: valid JSON)**:
-- the MCP server command is the absolute path to `.venv/Scripts/python.exe` in this repo,
+The repo commits `app.template.json`. `evosteer crew-manifest` renders it into `app.json`, which is git-ignored and specific to this machine. The result:
+- the MCP server command is the absolute path to `.venv/Scripts/python.exe` in this repo (filled in by `evosteer crew-manifest`),
 - `platform.os` is `["windows"]`,
 - the `ui` and `backend` blocks are removed (saved in `app.dashboard-blocks.json`),
 - the agent uses model `auto` and tools `@kirocrew-core`, `@evosteer:evosteer-tools`, `fs_read`. Crew installs app MCP servers as
@@ -76,9 +76,10 @@ The repo's `app.json` is already edited for this **(verified: valid JSON)**:
 
 Steps **(docs)**:
 
-1. In a new terminal (with Crew's venv active if you used Route 2):
+1. In a new terminal (with Crew's venv active if you used Route 2), render the manifest first, then install:
    ```bash
-   kirocrew app install D:\coding-and-modeling-stuff\python\hackathons\selfTraining
+   cd <repo> && source .venv/Scripts/activate && evosteer crew-manifest
+   kirocrew app install <repo>
    ```
    Or use the dashboard: App Store, then install from a local path. If install rejects the manifest, the message
    should name the field. Copy it exactly.
@@ -110,9 +111,7 @@ in the App Store (or reinstall) so the installed copy refreshes.
    4. `Show experiment_status for crewdemo.`
    5. `Run eval_heldout for crewdemo with dry_run true, then produce the report.`
 3. Check on disk: `runs/crewdemo/progress.jsonl` has records, and `runs/crewdemo/jobs.json` lists your jobs.
-   Experiments go to `EVOSTEER_RUNS_DIR`, which `app.json` sets to
-   `D:/coding-and-modeling-stuff/python/hackathons/selfTraining/runs`. Without the variable the server uses
-   `<repo>/runs`. Every tool result includes `data.runs_dir` and `data.experiment_dir` with the absolute paths.
+   Experiments go to `<repo>/runs` by default. Set `EVOSTEER_RUNS_DIR` to override. Every tool result includes `data.runs_dir` and `data.experiment_dir` with the absolute paths.
 4. Try failure paths, which should return clean errors rather than crashes:
    - `Run crewdemo twice quickly`. The second call should name the running job id.
    - `Init crewdemo again`. It should refuse and leave files unchanged.
@@ -181,9 +180,9 @@ run (`generations: 1`, `population_size: 2`, `budget_max_runs: 4`) and check `ki
 | Install rejects `app.json` | Manifest field problem | Read the error, fix the named field, reinstall |
 | Enable refused | App not trusted | Approve the trust prompt or enable third-party apps in Settings, Security |
 | Agent can't see evosteer tools | `tools` entry doesn't match the installed server name `evosteer:evosteer-tools` | Use `@evosteer:evosteer-tools` in `agents/evosteer-agent.json`, Update the app, and check `~/.kiro/agents/evosteer--evosteer-agent.json` |
-| MCP server shows failed or disconnected | Wrong venv path, or `mcp` not installed there | Run `D:/.../selfTraining/.venv/Scripts/python.exe -m evosteer.mcp_server` by hand and read the error |
+| MCP server shows failed or disconnected | Wrong venv path, or `mcp` not installed there | Run `<repo>/.venv/Scripts/python.exe -m evosteer.mcp_server` by hand and read the error |
 | Edits to the repo have no effect | Crew runs an installed copy | Use Update in the App Store |
-| `runs/` or report files missing from a Crew task folder (`plan_plan_*`) | Experiments live in `EVOSTEER_RUNS_DIR`, not the task's working directory. Older server versions wrote cwd-relative `runs/` into whichever task folder started them | Look at `data.experiment_dir` in any tool result, or in `D:/.../selfTraining/runs`. Search old task folders for `runs/<experiment>` to find runs from before the fix |
+| `runs/` or report files missing from a Crew task folder (`plan_plan_*`) | Experiments live in `<repo>/runs` (or `EVOSTEER_RUNS_DIR`), not the task's working directory. Older server versions wrote cwd-relative `runs/` into whichever task folder started them | Look at `data.experiment_dir` in any tool result, or in `<repo>/runs`. Search old task folders for `runs/<experiment>` to find runs from before the fix |
 | Agent reports a task done but there are no results | The session had no evosteer-tools, or it didn't wait for the job | Attach the MCP server to that agent, then check `job_status` and `experiment_status` |
 | `config.json` or file not found in `init` | Relative paths resolve against the repo root | Give a path relative to the repo, or an absolute path |
 | Job stuck as `running` after a crash | Process died | Restart the server. Startup marks it `failed: interrupted`. Then `resume` |
