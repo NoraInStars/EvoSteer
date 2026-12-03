@@ -119,7 +119,7 @@ def fail_then_succeed(n_failures):
         with lock:
             i = count[0]
             count[0] += 1
-        return FakeOutcome.exit(1, stderr="boom") if i < n_failures else good()
+        return FakeOutcome.exit(1, stderr="ThrottlingException") if i < n_failures else good()
 
     return script
 
@@ -172,7 +172,7 @@ def test_results_jsonl_fields_and_cached_flag(tmp_path, task):
 
 
 def test_failed_jobs_are_logged_but_not_cached(tmp_path, task):
-    ctx = make_ctx(tmp_path, lambda w, p, a: FakeOutcome.exit(1, stderr="boom"), max_retries=1)
+    ctx = make_ctx(tmp_path, lambda w, p, a: FakeOutcome.exit(1, stderr="ThrottlingException"), max_retries=1)
     res = run_job(GENOMES[0], task, 0, ctx)
     assert res.status == Status.HARNESS_ERROR
     assert res.attempts == 2

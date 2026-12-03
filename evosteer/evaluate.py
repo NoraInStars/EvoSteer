@@ -351,6 +351,10 @@ def backoff_schedule(key: JobKey, backoff_s: float, attempts: int) -> list[float
     return [backoff(backoff_s, a, rng) for a in range(attempts)]
 
 
+#: classify_run reasons for which a retry can help. Everything else is launched once.
+RETRYABLE_REASONS = frozenset({"throttled"})
+
+
 def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobResult:
     key = JobKey(genome.genome_id, task.id, task.content_hash, repeat, ctx.runner.fingerprint)
     hit = ctx.cache.get(key)
@@ -369,6 +373,8 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
                 raise
             ctx.logger.warning("budget exhausted; not retrying job %s", key.digest())
             break
+        retryable = False
+        retryable = False
         ws = ctx.sandbox.create(task, steering, ctx.evaluated_agent)
         try:
             if ctx.auth_mode == "login" and ws.home is not None:
@@ -381,6 +387,8 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
             ctx.budget.record_credits(run.credits)
             tpath = ctx.save_transcript(key, attempt, run, task, prefix)
             run_status = classify_run(run)
+            retryable = (not run_status.ok) and run_status.reason in RETRYABLE_REASONS
+            retryable = (not run_status.ok) and run_status.reason in RETRYABLE_REASONS
             if run_status.ok:
                 ctx.sandbox.install_hidden_tests(ws, task)
                 sc = ctx.scorer(ws, task, ctx.sandbox)
@@ -402,7 +410,14 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
         if sc.status == Status.OK:
             ctx.cache.put(last)
             break
+        if not retryable:
+            break  # timeouts, auth failures, exit codes and scorer errors: another launch cannot help
+        if not retryable:
+            break  # only transient failures (RETRYABLE_REASONS) are worth another launch
         if attempt < ctx.max_retries:
+            # The backoff sleeps inside the executor thread, so it occupies one of `workers` slots.
+            # Concurrency is only the thread count (plus a per-round semaphore of the same size);
+            # a retry wait is short next to a run, so the executor is not restructured.
             ctx.sleep(waits[attempt])
     assert last is not None
     ctx.log_result(last, cached=False)
@@ -413,6 +428,8 @@ def run_job(genome: Genome, task: Task, repeat: int, ctx: EvalContext) -> JobRes
 # Racing and the generation-level evaluator
 # ---------------------------------------------------------------------------
 THROTTLED = "throttled"
+AUTH_FAILED = "auth_failed"
+AUTH_FAILED = "auth_failed"
 
 
 class GenerationAborted(RuntimeError):
@@ -483,7 +500,10 @@ def evaluate(
                     if stop.is_set():
                         return None
                     try:
-                        return run_job(genomes[gid], task, rep, ctx)
+                        res = run_job(genomes[gid], task, rep, ctx)
+                        if res.status == Status.HARNESS_ERROR and res.reason == AUTH_FAILED:
+                            stop.set()  # no new launches once credentials are known bad
+                        return res
                     except BaseException:
                         stop.set()
                         raise
@@ -505,6 +525,9 @@ def evaluate(
             if budget_error is not None or other_error is not None:
                 break
 
+            if any(x.status == Status.HARNESS_ERROR and x.reason == AUTH_FAILED for x in round_results):
+                abort = GenerationAborted(AUTH_FAILED)
+                break
             if round_results:
                 bad = [x for x in round_results if x.status == Status.HARNESS_ERROR]
                 if len(bad) == len(round_results) and len({x.reason for x in bad}) == 1:
